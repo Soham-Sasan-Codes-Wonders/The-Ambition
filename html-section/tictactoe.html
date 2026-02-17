@@ -5,46 +5,286 @@
             Home - Tic Tac Toe
         </title>
         <link href="../css-section/tictactoe.css" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <style>
-            #java-code-container {
-                background-color: #f4f4f4;
-                border: 1px solid #ddd;
-                padding: 15px;
-                overflow-x: auto; 
-                white-space: pre; 
+            body {
+                background-color: #000;
+                color: #0f0;
+                font-family: 'Press Start 2P', monospace;
+                text-align: center;
+                padding: 20px;
             }
-            #java-code-container code {
-                font-family: monospace;
-                font-size: 0.9em;
+
+            h1 {
+                color: #0ff;
+                margin-bottom: 20px;
+            }
+
+            #board {
+                display: grid;
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+                gap: 5px;
+                margin-bottom: 15px;
+            }
+
+            .cell {
+                width: 80px;
+                height: 80px;
+                background: #111;
+                color: #0f0;
+                border: 2px solid #0f0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2em;
+                cursor: pointer;
+                user-select: none;
+                transition: background 0.2s;
+            }
+
+            .cell:hover {
+                background-color: #033;
+            }
+
+            .cell.played {
+                animation: pop 0.2s ease-in-out;
+            }
+
+            @keyframes pop {
+                0% { transform: scale(0.7); opacity: 0.6; }
+                100% { transform: scale(1); opacity: 1; }
+            }
+
+            .cell.win {
+                background-color: #0f0 !important;
+                color: #000;
+            }
+
+            #scoreboard {
+                font-size: 0.8em;
+                margin-bottom: 20px;
+                color: #fff;
+            }
+
+            #status, #streak {
+                margin: 10px 0;
+                font-size: 0.7em;
+            }
+
+            button {
+                background-color: #0f0;
+                color: #000;
+                border: none;
+                padding: 8px 16px;
+                margin: 5px;
+                font-family: 'Press Start 2P', monospace;
+                font-size: 0.6em;
+                cursor: pointer;
+                border-radius: 5px;
+                transition: background 0.2s;
+            }
+
+            button:hover {
+                background-color: #5f5;
             }
         </style>
     </head>
     <body>
-        <h1>
-            Tic-Tac-Toe Game!
-        </h1>
-        <h2>Java Source Code:</h2>
-        <div id="java-code-container">
-            <p>Loading Java code...</p>
+        <h1>Tic-Tac-Toe Game!</h1>
+        <div id="scoreboard">
+            <p>X Wins: <span id="xWins">0</span> | O Wins: <span id="oWins">0</span> | Ties: <span id="ties">0</span></p>
+            <p id="streak">No streak yet</p>
+            <button id="modeToggleBtn">Switch to vs AI</button>
+            <button id="emojiToggleBtn">Toggle Emoji Mode</button>
+        </div>
+        <div id="game">
+            <div id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <p id="status">Player X's turn</p>
+            <button id="restartBtn">Restart</button>
         </div>
 
         <script>
-            async function displayJavaCode() {
-                const codeContainer = document.getElementById('java-code-container');
-                try {
-                    const response = await fetch('../java-section/TicTacToeCode.java');
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status} while fetching code.`);
+            let xWins = 0, oWins = 0, ties = 0;
+            let vsAI = false;
+            let useEmoji = false;
+            let lastWinner = null;
+            let streakCount = 0;
+
+            const emojiSymbols = { X: '❌', O: '🔵' };
+
+            const board = document.getElementById('board');
+            const statusText = document.getElementById('status');
+            const restartBtn = document.getElementById('restartBtn');
+            const cells = document.querySelectorAll('.cell');
+            let currentPlayer = 'X';
+            let boardState = Array(9).fill(null);
+            let gameActive = true;
+
+            const winningCombos = [
+                [0,1,2],[3,4,5],[6,7,8],
+                [0,3,6],[1,4,7],[2,5,8],
+                [0,4,8],[2,4,6]
+            ];
+
+            function updateScore(winner) {
+                if (winner === 'X') xWins++;
+                else if (winner === 'O') oWins++;
+                else ties++;
+                document.getElementById('xWins').textContent = xWins;
+                document.getElementById('oWins').textContent = oWins;
+                document.getElementById('ties').textContent = ties;
+            }
+
+            function updateStreak(winner) {
+                if (winner === 'Tie') {
+                    streakCount = 0;
+                    document.getElementById('streak').textContent = "No streak yet";
+                    return;
+                }
+                if (winner === lastWinner) {
+                    streakCount++;
+                } else {
+                    lastWinner = winner;
+                    streakCount = 1;
+                }
+                document.getElementById('streak').textContent = `Player ${useEmoji ? emojiSymbols[winner] : winner} is on a ${streakCount} win streak!`;
+            }
+
+            function checkWin() {
+                for (const combo of winningCombos) {
+                    const [a, b, c] = combo;
+                    if (boardState[a] && boardState[a] === boardState[b] && boardState[a] === boardState[c]) {
+                        return { winner: boardState[a], combo };
                     }
-                    const codeText = await response.text();
-                    const escapedCodeText = codeText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                    codeContainer.innerHTML = `<code>${escapedCodeText}</code>`;
-                } catch (error) {
-                    console.error('Failed to load Java code:', error);
-                    codeContainer.innerHTML = `<p style="color: red;">Error loading Java code. Check console for details. Path: ../java-section/TicTacToeCode.java</p>`;
+                }
+                return boardState.includes(null) ? null : { winner: 'Tie' };
+            }
+
+            function handleClick(e) {
+                const index = e.target.dataset.index;
+                if (!boardState[index] && gameActive) {
+                    boardState[index] = currentPlayer;
+                    e.target.textContent = useEmoji ? emojiSymbols[currentPlayer] : currentPlayer;
+                    e.target.classList.add('played');
+                    const result = checkWin();
+                    if (result) {
+                        if (result.winner !== 'Tie' && result.combo) {
+                            result.combo.forEach(i => cells[i].classList.add('win'));
+                        }
+                        statusText.textContent = result.winner === 'Tie' ? "It's a tie!" : `Player ${useEmoji ? emojiSymbols[result.winner] : result.winner} wins!`;
+                        updateScore(result.winner);
+                        updateStreak(result.winner);
+                        gameActive = false;
+                    } else {
+                        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                        statusText.textContent = `Player ${useEmoji ? emojiSymbols[currentPlayer] : currentPlayer}'s turn`;
+                        if (vsAI && currentPlayer === 'O') {
+                            setTimeout(aiMove, 300);
+                        }
+                    }
                 }
             }
-            document.addEventListener('DOMContentLoaded', displayJavaCode);
+
+            function aiMove() {
+                const bestMove = getBestMove();
+                const cell = document.querySelector(`.cell[data-index="${bestMove}"]`);
+                handleClick({ target: cell });
+            }
+
+            function getBestMove() {
+                let bestScore = -Infinity;
+                let move;
+                for (let i = 0; i < boardState.length; i++) {
+                    if (boardState[i] === null) {
+                        boardState[i] = 'O';
+                        let score = minimax(boardState, 0, false);
+                        boardState[i] = null;
+                        if (score > bestScore) {
+                            bestScore = score;
+                            move = i;
+                        }
+                    }
+                }
+                return move;
+            }
+
+            function minimax(state, depth, isMaximizing) {
+                const result = checkWinMinimax(state);
+                if (result !== null) {
+                    const scores = { X: -1, O: 1, Tie: 0 };
+                    return scores[result];
+                }
+
+                if (isMaximizing) {
+                    let best = -Infinity;
+                    for (let i = 0; i < state.length; i++) {
+                        if (state[i] === null) {
+                            state[i] = 'O';
+                            best = Math.max(best, minimax(state, depth + 1, false));
+                            state[i] = null;
+                        }
+                    }
+                    return best;
+                } else {
+                    let best = Infinity;
+                    for (let i = 0; i < state.length; i++) {
+                        if (state[i] === null) {
+                            state[i] = 'X';
+                            best = Math.min(best, minimax(state, depth + 1, true));
+                            state[i] = null;
+                        }
+                    }
+                    return best;
+                }
+            }
+
+            function checkWinMinimax(state) {
+                for (const combo of winningCombos) {
+                    const [a, b, c] = combo;
+                    if (state[a] && state[a] === state[b] && state[a] === state[c]) {
+                        return state[a];
+                    }
+                }
+                return state.includes(null) ? null : 'Tie';
+            }
+
+            function restartGame() {
+                boardState = Array(9).fill(null);
+                cells.forEach(cell => {
+                    cell.textContent = '';
+                    cell.classList.remove('played', 'win');
+                });
+                currentPlayer = 'X';
+                gameActive = true;
+                statusText.textContent = `Player ${useEmoji ? emojiSymbols[currentPlayer] : currentPlayer}'s turn`;
+            }
+
+            cells.forEach(cell => cell.addEventListener('click', handleClick));
+            restartBtn.addEventListener('click', restartGame);
+
+            const modeToggleBtn = document.getElementById('modeToggleBtn');
+            modeToggleBtn.addEventListener('click', () => {
+                vsAI = !vsAI;
+                modeToggleBtn.textContent = vsAI ? "Switch to 2 Player Mode" : "Switch to vs AI";
+                restartGame();
+            });
+
+            const emojiToggleBtn = document.getElementById('emojiToggleBtn');
+            emojiToggleBtn.addEventListener('click', () => {
+                useEmoji = !useEmoji;
+                restartGame();
+            });
         </script>
     </body>
 </html>
