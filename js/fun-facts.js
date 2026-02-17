@@ -11,7 +11,7 @@ const funFacts = [
     "Einstein did not fail mathematics as a child",
     "Lightning often strikes the same place twice",
     "Wombats poop in cubes",
-    "The “immortal jellyfish” can revert its age",
+    "The 'immortal jellyfish' can revert its age",
     "France was still executing people by guillotine when Star Wars came out",
     "North Korea and Finland are separated by only one country",
     "Anne Frank and Martin Luther King Jr. were born in the same year",
