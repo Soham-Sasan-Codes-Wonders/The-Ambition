@@ -44,6 +44,7 @@ h2{
 }
 h4{
     text-align: left;
+    max-width: 30%;
 }
 :root{
     --font-size: 20px;
@@ -96,8 +97,9 @@ a {
 }
 
 body.light-mode {
-    background-color: #f4f4f4; 
-    color: #333333;          
+  background-color: #f9f9ff;
+  background: radial-gradient(circle at top left, rgb(102, 238, 177), #eadddc);
+  color: #333333;
 }
 
 body.light-mode #matrixCanvas {
@@ -132,4 +134,141 @@ body.light-mode #modeToggle {
     background-color: #e0e0e0;
     color: #333333;
     border: 1px solid #aaaaaa;
+}
+#portfolio-b-narrative {
+    border-left: 3px solid #7FFF00; 
+    padding-left: 20px;
+    margin: 30px auto;
+    max-width: 700px; 
+    font-style: italic;
+}
+
+#portfolio-b-narrative h4 {
+    font-style: normal;
+    margin-bottom: 1px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.1em;
+}
+
+#portfolio-b-narrative h4,
+#portfolio-b-narrative p {
+    white-space: normal; 
+}
+
+.light-mode #portfolio-b-narrative {
+    border-left-color: #333;
+}
+
+#mainNavbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    padding: 10px 0;
+}
+#mainNavbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+#mainNavbar ul li {
+    display: inline;
+}
+#mainNavbar ul li a {
+    color: #00FF00;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+#mainNavbar ul li a:hover {
+    color: #FFFF00;
+}
+
+#mainNavbar ul li.dropdown {
+    position: relative;
+}
+
+#mainNavbar ul li .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    min-width: 180px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1001;
+}
+
+#mainNavbar ul li .dropdown-content li {
+    position: relative;
+}
+
+#mainNavbar ul li .dropdown-content li a {
+    color: #00FF00;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    font-weight: normal;
+    transition: all 0.2s ease-in-out;
+    border-radius: 4px;
+}
+
+#mainNavbar ul li .dropdown-content li a:hover {
+    background: linear-gradient(90deg, #003300, #004400);
+    color: #00FFFF; 
+    text-shadow: 0 0 5px #00FFFF;
+}
+
+#mainNavbar ul li:hover > .dropdown-content {
+    display: block;
+}
+
+#mainNavbar ul li .dropdown-content li ul.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-left: 2px;
+    background-color: rgba(28, 124, 208, 0.95);
+    min-width: 180px;
+    padding: 0;
+    list-style-type: none;
+}
+
+#mainNavbar ul li .dropdown-content li:hover > ul.dropdown-content {
+    display: block;
+}
+
+body.light-mode #mainNavbar ul li .dropdown-content {
+    background-color: rgba(240, 240, 240, 0.95);
+}
+body.light-mode #mainNavbar ul li .dropdown-content li a {
+    color: #333;
+}
+body.light-mode #mainNavbar ul li .dropdown-content li a:hover {
+    background-color: #ddd;
+    color: #0000EE;
+}
+
+body {
+    padding-top: 25px;
+}
+
+body.light-mode #mainNavbar {
+    background-color: rgba(71, 40, 156, 0.1);
+}
+body.light-mode #mainNavbar ul li a {
+    color: #333;
+}
+body.light-mode #mainNavbar ul li a:hover {
+    color: #0000EE;
 }
