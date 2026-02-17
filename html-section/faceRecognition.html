@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Facial Recognition</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <link href="../css-section/faceRecognition.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <video id="video" autoplay muted playsinline width="900" height="1000"></video>
+    <div id="moodLabel">Detecting mood...</div>
+    <script>
+        const video = document.getElementById('video');
+        const moodLabel = document.getElementById('moodLabel');
+
+        async function setupCamera() {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+            video.srcObject = stream;
+        }
+
+        async function loadModels() {
+            const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
+            await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+            faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL),
+            ]);
+        }
+
+        function getDominantExpression(expressions) {
+            let maxValue = 0;
+            let dominant = '';
+            for (const [expression, value] of Object.entries(expressions)) {
+            if (value > maxValue) {
+                maxValue = value;
+                dominant = expression;
+            }
+            }
+            return dominant;
+        }
+
+        async function detectMood() {
+            const detection = await faceapi
+            .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+            .withFaceExpressions();
+
+            if (detection?.expressions) {
+            const mood = getDominantExpression(detection.expressions);
+            moodLabel.textContent = `Mood: ${mood}`;
+            applyThemeForMood(mood);
+            }
+
+            requestAnimationFrame(detectMood);
+        }
+
+        function applyThemeForMood(mood) {
+            const body = document.body;
+            body.className = ''; // Reset
+            body.classList.add(`theme-${mood}`);
+        }
+
+        // Init
+        window.onload = () => {
+          loadModels().then(setupCamera).then(() => {
+            video.addEventListener('play', detectMood);
+          });
+        };
+
+        window.addEventListener('error', (e) => {
+          console.error('Global Error:', e.message);
+        });
+
+        window.addEventListener('unhandledrejection', (e) => {
+          console.error('Unhandled Promise:', e.reason);
+        });
+    </script>
+</body>
+</html>
