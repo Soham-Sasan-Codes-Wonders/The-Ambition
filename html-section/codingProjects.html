@@ -1,72 +1,131 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <link href="../css-section/codingProjects.css" rel="stylesheet" type="text/css">
-        <title>
-            Coding-Based Projects - Home
-        </title>
-    </head>
-    <body>
-        <h1>
-            Coding-Based Projects
-        </h1>
-        <h2>
-            Throughout my high school career and my university journey (thus far), I've developed several code-based projects in languages including Python, Java, HTML, CSS, and MATLAB!
-            For the purposes of this site, I'll be showing my Python-based and Java-based projects. In addition, I'll be adding links where you can download the source code for some of my MATLAB projects.
-            Also, feel free to see the source code for the Curve-Fitting Application on my Github!
-        </h2>
-        <h3>
-            <p>
-                Python-based projects:
-                <li>
-                    Curve-Fitting Application
-                    <p>
-                        Designed with various Python libraries, including Streamlit (for the main app interface), NumPy, Pandas, and Matplotlib, 
-                        this app incorporates many different functions in one! This app can either take hand-inputted X, Y, and Z values, or it can read a CSV file and calculate several different types of curve fitting. 
-                        It can do both 2D AND 3D Curve Fitting! Link is <a href= "https://fitting-data-app-ss.streamlit.app">here!</a>
-                        <p>
-                            <em>NOTE:</em> After a bit, the app goes to sleep. If you do encounter this, please click on the button shown on the screen and wait for a few moments.
-                        </p>
-                    </p>
-                </li>
-            </p>
-            <p>
-                Java-based projects: 
-                <li>
-                    Tic-Tac-Toe
-                    <p>
-                        Designed to be a GUI (Graphical User Interface) app (pops up in a separate window, not just in the terminal/console), I designed this version of Tic-Tac-Toe to be where two players (not vs. the computer) enter their names and battle out in
-                        a classic game of Tic-Tac-Toe! There is also the added functionality to restart the game. Link to download all necessary files to run this are on my Github <a href="https://github.com/Soham-Sasan-Codes-Wonders/Tic-Tac-Toe">respository.</a>
-                        <p>
-                            <em><u>NOTE:</u> As of yet, I have not added the ability to run Tic-Tac-Toe within this page itself. However, I do plan to add this in the future.. stay tuned!</em> 
-                        </p>
-                        
-                    </p>
-                </li>
-            </p>
-            <p>
-                Links to MATLAB projects:
-                <li>
-                    Converting Cartesian Coordinates to Polar Coordinates: <a href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/cartesian_to_polar.m">Script Here!</a>
-                </li>
-                <li>
-                    My own version to calculate the Transpose of a Matrix and comparing to builtin MATLAB method: <a href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_transpose.m">Function</a> and <a href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_transpose_tests.m">Function Tests</a>
-                </li>
-                <li>
-                    My own version to calculate the Cholesky Decomposition of a Matrix and comparing to builtin MATLAB method: <a href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_chol_script.m">Script Here!</a>
-                </li>
-            </p>
-        </h3>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Soham Sasan</title>
+    <meta name="description" content="Projects by Soham Sasan: cross-asset risk modeling, model validation tools, numerical methods, and secure AI services.">
+    <link rel="icon" type="image/png" href="../favicons/matrix.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <link rel="stylesheet" href="../css-section/recruiter.css">
+    <script src="../js/site-nav.js" defer></script>
+</head>
+<body class="portfolio-home rx">
+    <main>
+        <section class="rx-page-head" aria-labelledby="projects-title">
+            <div>
+                <p class="rx-eyebrow">Projects</p>
+                <h1 id="projects-title">Models, tools, and the reasoning behind them.</h1>
+                <p class="rx-lede">Each project below says what I built and why it matters for work in finance and risk. Most can be opened and tried in your browser.</p>
+            </div>
+        </section>
 
-        <div id="funFactSection" style="text-align: center; margin-top: 40px; margin-bottom: 20px; visibility: hidden;">
-            <h3 class="matrix-text">Did You Know?</h3>
-            <p id="funFactText" class="matrix-text" style="font-style: italic;"></p>
-        </div>
-        <script src="../js/fun-facts.js"></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                if (typeof displayFunFactStaticallyOnPage === "function") displayFunFactStaticallyOnPage();
-            });
-        </script>
-    </body>
+        <section class="rx-section" aria-labelledby="flagship-title" style="margin-top: 40px;">
+            <article class="rx-feature">
+                <div class="rx-feature-copy">
+                    <p class="rx-eyebrow">Flagship · Cross-asset risk</p>
+                    <h2 id="flagship-title">AI Risk Model</h2>
+                    <p>Estimates the probability that a commodity proxy (GLD, SLV, DBC) outperforms each of six equity and fixed-income benchmarks over 30 calendar days, then replays held-out predictions against what actually happened.</p>
+                    <ul class="rx-checks">
+                        <li><strong>Validation first:</strong> six expanding-window walk-forward folds with a 30-session gap, scored with Brier score, log loss, and ROC AUC against a prevalence baseline</li>
+                        <li><strong>Risk context:</strong> trailing momentum, realized volatility, drawdown, and historical VaR- and CVaR-style 30-day tail metrics</li>
+                        <li><strong>Honest scope:</strong> measures relative outperformance, not positive returns; ETF proxies are imperfect, and the model produces no trade signals</li>
+                    </ul>
+                    <div class="rx-feature-actions">
+                        <a class="rx-btn rx-btn-primary" href="riskModel.html">Read the case study</a>
+                        <a class="rx-btn" href="../risk-model/dashboard/index.html">Open the Decision Lab ↗</a>
+                    </div>
+                </div>
+                <div class="rx-feature-visual" aria-hidden="true">
+                    <svg viewBox="0 0 320 170" role="presentation">
+                        <line class="rx-chart-axis" x1="0" y1="150" x2="320" y2="150"/>
+                        <line class="rx-chart-axis" x1="0" y1="85" x2="320" y2="85" stroke-dasharray="3 6"/>
+                        <path class="rx-chart-band" d="M0 112 C40 98 60 64 98 78 S150 118 186 92 230 40 262 54 300 74 320 30 L320 70 C300 108 270 96 256 92 S214 82 186 122 140 128 98 108 40 132 0 136 Z"/>
+                        <path class="rx-chart-line-alt" d="M0 120 C40 112 70 96 104 100 S160 110 196 104 244 84 270 88 310 76 320 72"/>
+                        <path class="rx-chart-line" d="M0 124 C40 115 60 80 98 93 S150 120 186 107 230 58 262 72 300 90 320 50"/>
+                    </svg>
+                    <div class="rx-facts">
+                        <div><strong>9</strong><span>ETF proxies</span></div>
+                        <div><strong>2</strong><span>calibrated models</span></div>
+                        <div><strong>6</strong><span>walk-forward folds</span></div>
+                        <div><strong>30D</strong><span>forecast horizon</span></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="rx-section" aria-labelledby="more-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">More work</p>
+                    <h2 id="more-title">Tools and methods.</h2>
+                </div>
+            </div>
+            <div class="rx-projects two-col">
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Python · Streamlit · scikit-learn</span>
+                    <h3>Data Fitting Application</h3>
+                    <p>An interactive app that fits 2D and 3D models to entered values or CSV data, renders 3D graphs, and pulls in live weather data. It calculates R², RMSE, and maximum error automatically, which cut analysis time by 40%.</p>
+                    <p class="rx-why"><strong>Why it matters</strong>Judging model fit and error quickly and consistently is the core of model validation work.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="https://fitting-data-app-ss.streamlit.app" target="_blank" rel="noopener noreferrer">Open the live app</a>
+                    </div>
+                    <p style="margin-top: 10px; color: var(--muted); font-size: 0.82rem;">The app sleeps when idle. If prompted, click the wake button and give it a moment.</p>
+                </article>
+
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Node.js · Cloudflare · LM Studio</span>
+                    <h3>Private portfolio assistant</h3>
+                    <p>A language model hosted on my own computer that answers questions about my background. Requests pass through a hosted API, an authenticated Cloudflare tunnel, an origin allow-list, and rate limits, and the model never sees the open internet.</p>
+                    <p class="rx-why"><strong>Why it matters</strong>It’s built with controls first: secrets stay server-side, access is least-privilege, and nothing is stored.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="lab.html#site-assistant">Try the assistant</a>
+                        <a class="rx-link-arrow" href="https://github.com/Soham-Sasan-Codes-Wonders/The-Ambition" target="_blank" rel="noopener noreferrer">Source</a>
+                    </div>
+                </article>
+
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">MATLAB · Linear algebra</span>
+                    <h3>Numerical methods from scratch</h3>
+                    <p>My own implementations of Cholesky decomposition and matrix transpose, each tested against MATLAB’s built-in routines, plus a Cartesian-to-polar converter.</p>
+                    <p class="rx-why"><strong>Why it matters</strong>Cholesky decomposition is the same factorization used to generate correlated scenarios in Monte Carlo risk simulation.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_chol_script.m" target="_blank" rel="noopener noreferrer">Cholesky</a>
+                        <a class="rx-link-arrow" href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_transpose.m" target="_blank" rel="noopener noreferrer">Transpose</a>
+                        <a class="rx-link-arrow" href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/my_transpose_tests.m" target="_blank" rel="noopener noreferrer">Tests</a>
+                        <a class="rx-link-arrow" href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects/blob/main/cartesian_to_polar.m" target="_blank" rel="noopener noreferrer">Polar</a>
+                    </div>
+                </article>
+
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Research · AI in healthcare</span>
+                    <h3>ICASSSD research paper</h3>
+                    <p>Working with a mentor and a research team, I helped review the literature and propose an AI-based system that warns patients with ventricular tachycardia three minutes in advance.</p>
+                    <p class="rx-why"><strong>Why it matters</strong>It taught me to read research critically under deadline and to set out what a proposal can and can’t claim.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="../documents/ICASSSD Research Paper.pdf">Read the paper</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="rx-section" aria-labelledby="lab-title">
+            <div class="rx-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+                <div>
+                    <h2 id="lab-title" style="font-size: 1.2rem;">Looking for the fun stuff?</h2>
+                    <p style="margin-top: 6px; color: var(--muted);">Java and browser Tic-Tac-Toe, a face-expression demo, locally run LLM chatbots, and more are in the Lab.</p>
+                </div>
+                <a class="rx-btn" href="lab.html">Visit the Lab</a>
+            </div>
+        </section>
+
+        <footer class="rx-footer">
+            <span>© 2026 Soham Sasan · The Ambition</span>
+            <a href="main.html#resume">Resumes &amp; contact</a>
+        </footer>
+    </main>
+</body>
 </html>

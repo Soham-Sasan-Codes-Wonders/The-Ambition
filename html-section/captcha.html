@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Home - CAPTCHA Verification</title>
         <link href="../css-section/captcha.css" rel="stylesheet" type="text/css">
+        <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+        <script src="../js/site-nav.js" defer></script>
     </head>
-    <title>
-        Home - CAPTCHA Verification
-    </title>
     <body>
         <div class="center">
         <h1 id="captchaHeading">Captcha Validation</h1>
+        <p class="captcha-note">This client-side CAPTCHA is an interactive demo, not a production anti-bot security control.</p>
         <div id="captchaBackground">
         <canvas id="captcha">captcha text</canvas>
-        <input id="textBox" type="text" name="text">
+        <label for="textBox">Enter the characters shown above</label>
+        <input id="textBox" type="text" name="text" autocomplete="off">
         <div id="buttons">
         <button id="submitButton" type="submit">Submit</button>
         <button id="refreshButton" type="submit">Refresh</button>
@@ -19,6 +23,6 @@
         <span id="output"></span>
         </div>
         </div>
-        <script src = "../javascript/captcha.js"></script>
+        <script src="../js/captcha.js" defer></script>
     </body>
 </html>

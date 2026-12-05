@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An independent AI risk-model project exploring how commodity proxies compare with equity and bond markets.">
+    <title>AI Risk Model | Soham Sasan</title>
+    <link rel="icon" type="image/png" href="../favicons/matrix.png">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <script src="../js/site-nav.js" defer></script>
+</head>
+<body>
+    <main class="site-page risk-page">
+        <section class="risk-hero" aria-labelledby="risk-title">
+            <div>
+                <p class="eyebrow">AI Risk Model · Independent project</p>
+                <h1 id="risk-title">Risk, in context.</h1>
+                <p class="risk-deck">A hands-on build exploring how commodity proxies compare with equity and bond markets over a 30-day horizon.</p>
+                <p class="risk-guardrail">The target is relative outperformance, not the chance of a positive return. This is an educational model demo, not investment advice.</p>
+                <a class="button-link primary" href="../risk-model/dashboard/index.html">Enter the Decision Lab</a>
+            </div>
+            <div class="risk-hero-mark" aria-label="30 calendar day forecast horizon">
+                <span>30</span>
+                <small>CALENDAR<br>DAYS</small>
+                <svg viewBox="0 0 240 110" role="presentation" aria-hidden="true">
+                    <path d="M4 88 C30 77 30 30 62 47 S94 83 120 62 148 24 171 38 205 70 236 9" />
+                </svg>
+            </div>
+        </section>
+
+        <section class="risk-facts" aria-label="Project scope">
+            <article><span>09</span><p>ETF proxies</p></article>
+            <article><span>18</span><p>Pairwise comparisons</p></article>
+            <article><span>06</span><p>Walk-forward folds</p></article>
+            <article><span>30D</span><p>Forecast horizon</p></article>
+        </section>
+
+        <section class="risk-section-card">
+            <p class="eyebrow">01 · The question</p>
+            <h2>Relative performance is not the same as making money.</h2>
+            <p>The model compares three commodity proxies—gold (GLD), silver (SLV), and broad commodities (DBC)—with six equity and fixed-income benchmarks. Both sides of a comparison can lose value, even when one outperforms the other.</p>
+        </section>
+
+        <section class="risk-method-grid" aria-label="Model and validation">
+            <article class="risk-section-card">
+                <p class="eyebrow">02 · The models</p>
+                <h2>Two calibrated candidates</h2>
+                <p>Standardized logistic regression and histogram gradient boosting are evaluated side by side. Trailing momentum, realized volatility, and drawdown describe recent conditions; forward outcomes are targets, not model inputs.</p>
+            </article>
+            <article class="risk-section-card">
+                <p class="eyebrow">03 · The test</p>
+                <h2>Time-aware validation</h2>
+                <p>Six expanding-window walk-forward folds use a 30-session gap before each 126-session test window. The dashboard compares Brier score, log loss, and ROC AUC with a prevalence baseline.</p>
+            </article>
+        </section>
+
+        <section class="risk-section-card risk-limitations">
+            <p class="eyebrow">04 · Limits matter</p>
+            <h2>A model output is evidence to inspect—not a trade signal.</h2>
+            <p>ETF prices are imperfect asset-class proxies, historical returns can be revised, and overlapping 30-day outcomes are not independent. Tail statistics are historical descriptions; experimental loss probabilities may not be useful forecasts. No position sizing or investment instruction is produced.</p>
+            <p class="risk-snapshot">Bundled dashboard snapshot through <time datetime="2026-10-19">October 19, 2026</time>. Its dashboard flags older data; the displayed figures are not live market data.</p>
+        </section>
+
+        <section class="risk-dashboard" aria-labelledby="dashboard-title">
+            <div class="risk-dashboard-heading">
+                <div>
+                    <p class="eyebrow">Interactive Decision Lab</p>
+                    <h2 id="dashboard-title">Explore the evidence</h2>
+                </div>
+                <a href="../risk-model/dashboard/index.html">Open dashboard on its own ↗</a>
+            </div>
+            <iframe src="../risk-model/dashboard/index.html" title="Interactive Cross-Asset Risk Brief dashboard" loading="lazy"></iframe>
+        </section>
+
+        <p class="risk-back-link"><a href="codingProjects.html">See my other coding-based projects</a></p>
+    </main>
+</body>
+</html>

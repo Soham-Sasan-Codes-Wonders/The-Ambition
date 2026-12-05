@@ -1,533 +1,392 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The Ambition - Soham Sasan's personal website showcasing projects including locally run LLMs.">
-        <link href = "../css-section/main.css" rel = "stylesheet" type = "text/css">
-        <title>Home - The Ambition</title>
-        <link rel="icon" type="image/png" href="../favicons/matrix.png">
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-              integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    </head>
-    <body>
-        <nav id="mainNavbar">
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li class="dropdown">
-                    <a href="#portfolio-b-narrative">About</a>
-                    <ul class="dropdown-content">
-                        <li><a href="../html-section/aboutMe.html">About Me</a></li>
-                        <li><a href="../html-section/highSchool.html">High School</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#sectionsOfSite">Projects</a>
-                    <ul class="dropdown-content">
-                        <li class="dropdown-submenu">
-                            <a href="#">School Projects</a>
-                            <ul class="dropdown-content">
-                                <li><a href="https://github.com/Soham-Sasan-Codes-Wonders/Tic-Tac-Toe">Java - Tic Tac Toe (GitHub)</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-submenu">
-                            <a href="#">University Projects</a>
-                            <ul class="dropdown-content">
-                                <li><a href="https://fitting-data-app-ss.streamlit.app">Python - Curve Fitting (Streamlit)</a></li>
-                                <li><a href="https://github.com/Soham-Sasan-Codes-Wonders/MATLAB-projects">MATLAB - Three Scripts</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-submenu">
-                            <a href="#">Fun Projects</a>
-                            <ul class="dropdown-content">
-                                <li><a href="../html-section/tictactoe.html">Tic Tac Toe (Browser)</a></li>
-                                <li><a href="../html-section/faceRecognition.html">Face Recognition (experimental)</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#LLMSection">LLM Section</a>
-                    <ul class="dropdown-content">
-                        <li><a href="../html-section/llms.html">LLM Page (experimental)</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#Contact">Contact</a>
-                    <ul class="dropdown-content">
-                        <li><a href="https://www.linkedin.com/in/soham-sasan-42988932a/">LinkedIn</a></li>
-                        <li><a href="mailto:soham.sasan13@gmail.com">Email</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-        <button id="modeToggle">Light Mode</button>
-        <button id="skipAnimationBtn" class="matrix-text" style="display: none;">Skip Animation</button>
-        <canvas id="matrixCanvas" aria-hidden="true"></canvas>
-        <h1 id="title" class="matrix-text">
-            
-        </h1>
-        <h2 id="writtenBy" class="matrix-text" style="margin-left: 0.5%;">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soham Sasan | AI &amp; Risk Analytics</title>
+    <meta name="description" content="Soham Sasan: University of Waterloo engineering student and Technical Systems Analyst at RBC, focused on AI, quantitative modeling, and risk in financial services.">
+    <meta property="og:title" content="Soham Sasan | AI & Risk Analytics">
+    <meta property="og:description" content="Models that are accurate, explainable, and controlled. Experience across banking, fintech, and biotech.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="../images/IMG_0628.jpeg">
+    <link rel="icon" type="image/png" href="../favicons/matrix.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <link rel="stylesheet" href="../css-section/recruiter.css">
+    <script src="../js/site-nav.js" defer></script>
+</head>
+<body class="portfolio-home rx">
+    <main id="home">
 
-        </h2>
-        <h3>
-            <span id="personalizedGreeting"> </span>
-        </h3>
-        <p id="sectionsIntro" class="matrix-text"></p>
-        <section id="portfolio-b-narrative" class="matrix-text" style="visibility: hidden; text-align: left; margin-left: 0.5%; margin-right: auto; max-width: 130%;">
-            <h4>About This Site</h4>
-                <p>This is a space where I experiment, build, and turn novel ideas into reality. 
-                    My interests range from the atomic structure of materials to the mechanics of finance and the architecture of neural networks. I hope you enjoy exploring. </p>
+        <!-- Hero -->
+        <section class="rx-hero" aria-labelledby="title">
+            <div>
+                <p class="rx-eyebrow">AI · Risk · Financial services</p>
+                <h1 id="title">Soham Sasan</h1>
+                <p class="rx-hero-tagline">Building models that are accurate, explainable, and controlled.</p>
+                <p class="rx-hero-lede">
+                    Engineering student at the <strong>University of Waterloo</strong> with hands-on experience in
+                    <strong>banking, fintech, and biotech</strong>. I develop predictive models, test how they hold up, and explain their
+                    results, limits, and risks to the people who have to act on them.
+                </p>
+                <div class="rx-hero-actions">
+                    <a class="rx-btn rx-btn-primary" href="#resume">Get my resume</a>
+                    <a class="rx-btn rx-btn-ghost" href="riskModel.html">See the AI Risk Model</a>
+                    <a class="rx-btn rx-btn-ghost" href="mailto:ssasan@uwaterloo.ca">Email me</a>
+                </div>
+            </div>
+            <div class="rx-hero-aside">
+                <img class="rx-hero-photo" src="../images/IMG_0628.jpeg" alt="Portrait of Soham Sasan">
+                <dl class="rx-status">
+                    <dt>Currently</dt>
+                    <dd>Technical Systems Analyst, Royal Bank of Canada</dd>
+                    <dt>Studying</dt>
+                    <dd>BASc Nanotechnology Engineering, Waterloo ’29</dd>
+                    <dt>Focus</dt>
+                    <dd>Finance, risk &amp; analytics roles</dd>
+                </dl>
+            </div>
         </section>
-        <div id="funFactSection" style="text-align: center; margin-top: 40px; margin-bottom: 20px; visibility: hidden;">
-            <h3 class="matrix-text">Did You Know?</h3>
-            <p id="funFactText" class="matrix-text" style="font-style: italic;"></p>
+
+        <div class="rx-orgs" aria-label="Organisations I have worked with">
+            <span>Experience at</span>
+            <strong>Royal Bank of Canada</strong>
+            <strong>Relanto.ai</strong>
+            <strong>MOLwise</strong>
         </div>
 
-        <h3 class="matrix-text" style="text-align: center; margin-top: 40px; margin-bottom: 10px;">Global Weather Map</h3>
-        <div id="weatherMapContainer" style="height: 500px; width: 80%; margin: 20px auto; border: 1px solid #555;">
-        </div>
+        <!-- Impact -->
+        <section class="rx-section" aria-labelledby="impact-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">Measured impact</p>
+                    <h2 id="impact-title">Results from three internships.</h2>
+                </div>
+                <a class="rx-link-arrow" href="#experience">How I got there</a>
+            </div>
+            <div class="rx-metrics">
+                <div class="rx-metric">
+                    <span class="rx-metric-value">+15%</span>
+                    <p>Prediction accuracy on financial services models</p>
+                    <small>Relanto.ai · feature engineering &amp; tuning</small>
+                </div>
+                <div class="rx-metric">
+                    <span class="rx-metric-value">−40%</span>
+                    <p>Manual effort, through automated data workflows</p>
+                    <small>Relanto.ai · data quality</small>
+                </div>
+                <div class="rx-metric">
+                    <span class="rx-metric-value">+25%</span>
+                    <p>Screening throughput from an AI ranking pipeline</p>
+                    <small>MOLwise · Python &amp; TensorFlow</small>
+                </div>
+                <div class="rx-metric">
+                    <span class="rx-metric-value">−30%</span>
+                    <p>Manual analysis time for the research team</p>
+                    <small>MOLwise · lab workflow integration</small>
+                </div>
+            </div>
+        </section>
 
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-              integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-        <script src="../js/fun-facts.js"></script>
-        <script type="text/javascript">
-            document.addEventListener('DOMContentLoaded', function () {
-                let animationSkipped = false;
-                let matrixAnimationId = null;
-                const bodyElement = document.body;
-                const modeToggleButton = document.getElementById('modeToggle');
-                const skipAnimationButton = document.getElementById('skipAnimationBtn');
-                const matrixCanvasElement = document.getElementById('matrixCanvas');
-                const titleElement = document.getElementById('title');
-                const writtenByElement = document.getElementById('writtenBy');
-                const personalizedGreetingElement = document.getElementById("personalizedGreeting");
-                const narrativeSectionElement = document.getElementById('portfolio-b-narrative');
-                const sectionsIntroElement = document.getElementById("sectionsIntro");
-                const funFactSectionElement = document.getElementById('funFactSection');
-                const funFactTextElement = document.getElementById('funFactText');
-                const delayedFooterTextElement = document.getElementById('delayedFooterText'); 
+        <!-- What I bring -->
+        <section class="rx-section" id="skills" aria-labelledby="bring-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">What I bring to a finance team</p>
+                    <h2 id="bring-title">Quantitative skill, with risk in mind.</h2>
+                </div>
+                <p>The technical work is the starting point. What I care about is whether a model can be trusted, audited, and explained.</p>
+            </div>
+            <div class="rx-pillars">
+                <article class="rx-card">
+                    <span class="rx-pillar-num">01</span>
+                    <h3>Risk &amp; controls</h3>
+                    <p>At RBC I support access management and configuration reviews against internal security policy, and keep runbooks that leave a clear, auditable record.</p>
+                    <ul class="rx-tags" aria-label="Risk and controls skills">
+                        <li>Access management</li>
+                        <li>Configuration reviews</li>
+                        <li>Policy compliance</li>
+                        <li>Runbooks &amp; documentation</li>
+                        <li>IP fundamentals (WIPO)</li>
+                    </ul>
+                </article>
+                <article class="rx-card">
+                    <span class="rx-pillar-num">02</span>
+                    <h3>Quantitative modeling &amp; validation</h3>
+                    <p>I build predictive models, then try to break them: out-of-sample testing, calibrated probabilities, and error metrics compared against a baseline.</p>
+                    <ul class="rx-tags" aria-label="Quantitative skills">
+                        <li>Statistical modeling</li>
+                        <li>Walk-forward validation</li>
+                        <li>R², RMSE, Brier score</li>
+                        <li>Feature engineering</li>
+                        <li>VaR / CVaR concepts</li>
+                        <li>Python · SQL · Excel</li>
+                    </ul>
+                </article>
+                <article class="rx-card">
+                    <span class="rx-pillar-num">03</span>
+                    <h3>Clear communication</h3>
+                    <p>I turn model output into decisions: what a result means, how far to trust it, and where it could go wrong. I write for readers who aren't technical.</p>
+                    <ul class="rx-tags" aria-label="Communication skills">
+                        <li>Stakeholder presentations</li>
+                        <li>Technical writing</li>
+                        <li>White paper research</li>
+                        <li>Power BI dashboards</li>
+                        <li>Cross-team work</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-                let storedName = sessionStorage.getItem("sessionUserName");
-                if (!storedName) {
-                    const inputName = prompt("Welcome! Please enter your name for a personal touch!");
-                    if (inputName && inputName.trim() !== "") {
-                        const div = document.createElement("div");
-                        div.innerText = inputName.trim();
-                        const sanitizedInput = div.innerHTML;
-                        sessionStorage.setItem("sessionUserName", sanitizedInput);
-                        storedName = sanitizedInput;
-                    }
-                }
+        <!-- Featured project -->
+        <section class="rx-section" aria-labelledby="feature-title">
+            <article class="rx-feature">
+                <div class="rx-feature-copy">
+                    <p class="rx-eyebrow">Featured project · Cross-asset risk</p>
+                    <h2 id="feature-title">AI Risk Model: do commodities beat stocks and bonds?</h2>
+                    <p>An independent project that estimates how likely gold, silver, and broad commodity ETFs are to outperform six equity and fixed-income benchmarks over 30 days. It also shows how wrong those estimates have been in the past.</p>
+                    <ul class="rx-checks">
+                        <li>Calibrated logistic regression vs. gradient boosting, scored against a naive baseline</li>
+                        <li>Six expanding-window walk-forward folds with a 30-session gap to prevent look-ahead bias</li>
+                        <li>Historical VaR- and CVaR-style tail metrics, drawdown, and realized volatility</li>
+                        <li>Stated limits: relative outperformance only, ETF proxies, no trade signals</li>
+                    </ul>
+                    <div class="rx-feature-actions">
+                        <a class="rx-btn rx-btn-primary" href="riskModel.html">Read the case study</a>
+                        <a class="rx-btn" href="../risk-model/dashboard/index.html">Open the Decision Lab ↗</a>
+                    </div>
+                </div>
+                <div class="rx-feature-visual" aria-hidden="true">
+                    <svg viewBox="0 0 320 170" role="presentation">
+                        <line class="rx-chart-axis" x1="0" y1="150" x2="320" y2="150"/>
+                        <line class="rx-chart-axis" x1="0" y1="85" x2="320" y2="85" stroke-dasharray="3 6"/>
+                        <path class="rx-chart-band" d="M0 112 C40 98 60 64 98 78 S150 118 186 92 230 40 262 54 300 74 320 30 L320 70 C300 108 270 96 256 92 S214 82 186 122 140 128 98 108 40 132 0 136 Z"/>
+                        <path class="rx-chart-line-alt" d="M0 120 C40 112 70 96 104 100 S160 110 196 104 244 84 270 88 310 76 320 72"/>
+                        <path class="rx-chart-line" d="M0 124 C40 115 60 80 98 93 S150 120 186 107 230 58 262 72 300 90 320 50"/>
+                    </svg>
+                    <div class="rx-chart-legend">
+                        <span>Commodity proxy</span>
+                        <span>Benchmark</span>
+                        <span>Uncertainty band</span>
+                    </div>
+                    <div class="rx-facts">
+                        <div><strong>9</strong><span>ETF proxies</span></div>
+                        <div><strong>18</strong><span>pairwise comparisons</span></div>
+                        <div><strong>6</strong><span>walk-forward folds</span></div>
+                        <div><strong>30D</strong><span>forecast horizon</span></div>
+                    </div>
+                </div>
+            </article>
+        </section>
 
-                function matrixEffect({ element, finalString, charSet, scrambleCyclesPerChar, charScrambleTime, nextCharDelay, color, callback }) {
-                    if (animationSkipped) {
-                        element.textContent = finalString;
-                        element.style.color = color || '';
-                        if (callback) callback();
-                        return;
-                    }
+        <!-- Experience -->
+        <section class="rx-section" id="experience" aria-labelledby="experience-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">Experience</p>
+                    <h2 id="experience-title">Banking, fintech, and biotech.</h2>
+                </div>
+                <a class="rx-link-arrow" href="#resume">Full resume</a>
+            </div>
+            <ol class="rx-timeline">
+                <li class="rx-role">
+                    <div class="rx-role-meta">
+                        <time datetime="2026-09">Sep 2026 – Present</time>
+                        <span>Mississauga, ON</span>
+                        <span class="rx-role-sector">Banking · Controls</span>
+                    </div>
+                    <div>
+                        <h3>Royal Bank of Canada</h3>
+                        <p class="rx-role-title">Technical Systems Analyst · Group Insurance IT</p>
+                        <ul>
+                            <li>Support <strong>access management and system configuration reviews</strong> to ensure compliance with internal security policies.</li>
+                            <li>Maintain technical documentation and process runbooks for the Group Insurance IT Infrastructure team, creating a clear and <strong>auditable record</strong> of operating procedures.</li>
+                            <li>Designing and building an AI chatbot connected to Confluence and Jira APIs so staff can retrieve institutional knowledge on demand.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="rx-role">
+                    <div class="rx-role-meta">
+                        <time datetime="2026-01">Jan 2026 – Apr 2026</time>
+                        <span>London, ON</span>
+                        <span class="rx-role-sector">Biotech · Scoring models</span>
+                    </div>
+                    <div>
+                        <h3>MOLwise</h3>
+                        <p class="rx-role-title">Research Intern</p>
+                        <ul>
+                            <li>Designed and deployed an AI scoring and ranking pipeline in Python and TensorFlow for PCR and cell-SELEX data, increasing screening throughput by <strong>25%</strong> and reducing manual analysis time by <strong>30%</strong>.</li>
+                            <li>Partnered with wet lab scientists to integrate computational analysis into lab workflows, improving data accuracy and experimental reproducibility by <strong>15%</strong>.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="rx-role">
+                    <div class="rx-role-meta">
+                        <time datetime="2025-05">May 2025 – Aug 2025</time>
+                        <span>Toronto, ON</span>
+                        <span class="rx-role-sector">Fintech · Predictive models</span>
+                    </div>
+                    <div>
+                        <h3>Relanto.ai</h3>
+                        <p class="rx-role-title">AI Intern</p>
+                        <ul>
+                            <li>Developed and optimized predictive machine learning models in Python for financial services applications, improving prediction accuracy by <strong>15%</strong> through feature engineering and hyperparameter tuning.</li>
+                            <li>Automated data processing workflows, reducing manual effort by <strong>40%</strong> and improving dataset quality.</li>
+                            <li>Piloted generative AI applications and presented their value and limitations to inform product development and strategy.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-                    if (color) element.style.color = color;
-                    
-                    let currentDisplayArray = Array(finalString.length).fill(' ');
-                    element.textContent = currentDisplayArray.join('');
-                    let charIndexToReveal = 0;
+        <!-- Skills & certifications -->
+        <section class="rx-section" aria-labelledby="toolkit-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">Toolkit</p>
+                    <h2 id="toolkit-title">Skills and certifications.</h2>
+                </div>
+            </div>
+            <div class="rx-skills">
+                <article class="rx-card">
+                    <h3>Risk &amp; controls</h3>
+                    <ul class="rx-tags">
+                        <li>Access management</li>
+                        <li>Configuration reviews</li>
+                        <li>Security policy compliance</li>
+                        <li>Process documentation</li>
+                        <li>Runbooks</li>
+                    </ul>
+                </article>
+                <article class="rx-card">
+                    <h3>Quantitative &amp; AI</h3>
+                    <ul class="rx-tags">
+                        <li>Statistical modeling</li>
+                        <li>Model evaluation</li>
+                        <li>Feature engineering</li>
+                        <li>Hyperparameter tuning</li>
+                        <li>Machine learning</li>
+                        <li>Generative AI evaluation</li>
+                        <li>Data cleaning</li>
+                    </ul>
+                </article>
+                <article class="rx-card">
+                    <h3>Programming &amp; tools</h3>
+                    <ul class="rx-tags">
+                        <li>Python (Pandas, NumPy, scikit-learn, TensorFlow)</li>
+                        <li>SQL</li>
+                        <li>Excel</li>
+                        <li>Power BI</li>
+                        <li>MATLAB</li>
+                        <li>Streamlit</li>
+                        <li>Java · JavaScript</li>
+                        <li>Confluence &amp; Jira APIs</li>
+                    </ul>
+                </article>
+                <article class="rx-card">
+                    <h3>Certifications</h3>
+                    <ul class="rx-certs">
+                        <li>CFA Investment Foundations<small>Candidate</small></li>
+                        <li>Deloitte Data Analytics Certificate<small>Candidate</small></li>
+                        <li>WIPO Academy Course<small>Intellectual property</small></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-                    function revealNextCharacter() {
-                        if (animationSkipped) {
-                            element.textContent = finalString;
-                            if (callback) callback();
-                            return;
-                        }
+        <!-- Projects -->
+        <section class="rx-section" aria-labelledby="projects-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">Selected projects</p>
+                    <h2 id="projects-title">Work you can open and try.</h2>
+                </div>
+                <a class="rx-link-arrow" href="codingProjects.html">All projects</a>
+            </div>
+            <div class="rx-projects">
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Risk modeling</span>
+                    <h3>AI Risk Model</h3>
+                    <p>Cross-asset outperformance probabilities with walk-forward validation and historical tail metrics, in an interactive dashboard.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="riskModel.html">Case study</a>
+                    </div>
+                </article>
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Model validation</span>
+                    <h3>Data Fitting Application</h3>
+                    <p>A Streamlit tool that fits 2D and 3D models to data and calculates R², RMSE, and maximum error automatically, cutting analysis time by 40%.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="https://fitting-data-app-ss.streamlit.app" target="_blank" rel="noopener noreferrer">Live app</a>
+                    </div>
+                </article>
+                <article class="rx-card rx-project">
+                    <span class="rx-kicker">Secure AI service</span>
+                    <h3>Private portfolio assistant</h3>
+                    <p>A model hosted on my own computer that answers questions about my work. Access goes through an authenticated tunnel, an origin allow-list, and rate limits.</p>
+                    <div class="rx-project-links">
+                        <a class="rx-link-arrow" href="lab.html#site-assistant">Try it</a>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                        if (charIndexToReveal >= finalString.length) {
-                            element.textContent = finalString;
-                            if (callback) callback();
-                            return;
-                        }
+        <!-- Education -->
+        <section class="rx-section" aria-labelledby="education-title">
+            <div class="rx-section-head">
+                <div>
+                    <p class="rx-eyebrow">Education</p>
+                    <h2 id="education-title">Engineering at Waterloo.</h2>
+                </div>
+            </div>
+            <div class="rx-card rx-edu">
+                <div>
+                    <h3>University of Waterloo</h3>
+                    <p>Bachelor of Applied Science, Nanotechnology Engineering · Waterloo, ON</p>
+                    <p>Quantitative and computational modeling (COMSOL, SolidWorks) through engineering coursework.</p>
+                </div>
+                <time datetime="2029-06">Expected Jun 2029</time>
+            </div>
+        </section>
 
-                        let currentScrambleCycle = 0;
-                        const targetChar = finalString[charIndexToReveal];
+        <!-- Resume & contact -->
+        <section class="rx-section rx-cta" id="resume" aria-labelledby="resume-title">
+            <div>
+                <p class="rx-eyebrow">Resume &amp; contact</p>
+                <h2 id="resume-title">Let’s talk.</h2>
+                <p>I’m looking for roles in finance, risk, and analytics. Pick the resume that fits your team, or just reach out.</p>
+                <div class="rx-contact" id="contact">
+                    <a href="mailto:ssasan@uwaterloo.ca">ssasan@uwaterloo.ca</a>
+                    <a href="https://www.linkedin.com/in/soham-sasan-42988932a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/Soham-Sasan-Codes-Wonders" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+            <div class="rx-resumes">
+                <div class="rx-resume">
+                    <strong>Financial Services</strong>
+                    <p>Broad profile for banking, capital markets, and fintech analytics roles.</p>
+                    <div class="rx-resume-actions">
+                        <a class="rx-btn rx-btn-ghost" href="../documents/Soham-Sasan-Resume-Financial-Services.pdf" target="_blank" rel="noopener">View</a>
+                        <a class="rx-btn rx-btn-primary" href="../documents/Soham-Sasan-Resume-Financial-Services.pdf" download>Download</a>
+                    </div>
+                </div>
+                <div class="rx-resume">
+                    <strong>AI &amp; Risk</strong>
+                    <p>Focused on model risk, validation, controls, and compliance.</p>
+                    <div class="rx-resume-actions">
+                        <a class="rx-btn rx-btn-ghost" href="../documents/Soham-Sasan-Resume-AI-and-Risk.pdf" target="_blank" rel="noopener">View</a>
+                        <a class="rx-btn rx-btn-primary" href="../documents/Soham-Sasan-Resume-AI-and-Risk.pdf" download>Download</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        function scrambleCurrentChar() {
-                            if (currentScrambleCycle < scrambleCyclesPerChar) {
-                                if (animationSkipped) return;
-                                currentDisplayArray[charIndexToReveal] = charSet[Math.floor(Math.random() * charSet.length)];
-                                element.textContent = currentDisplayArray.join('');
-                                currentScrambleCycle++;
-                                setTimeout(scrambleCurrentChar, charScrambleTime);
-                            } else {
-                                currentDisplayArray[charIndexToReveal] = targetChar;
-                                element.textContent = currentDisplayArray.join('');
-                                charIndexToReveal++;
-                                setTimeout(revealNextCharacter, nextCharDelay);
-                            }
-                        }
-                        scrambleCurrentChar();
-                    }
-                    revealNextCharacter();
-                }
-
-                function applyMode(mode) {
-                    if (mode === 'light') {
-                        bodyElement.classList.add('light-mode');
-                        modeToggleButton.textContent = 'Dark Mode';
-                        if (matrixCanvasElement) matrixCanvasElement.style.display = 'none';
-                        if (matrixAnimationId) {
-                            cancelAnimationFrame(matrixAnimationId);
-                            matrixAnimationId = null;
-                        }
-                    } else {
-                        bodyElement.classList.remove('light-mode');
-                        modeToggleButton.textContent = 'Light Mode';
-                        if (matrixCanvasElement) matrixCanvasElement.style.display = 'block';
-                        setupMatrixRain();
-                    }
-                }
-
-                modeToggleButton.addEventListener('click', function() {
-                    const newMode = bodyElement.classList.contains('light-mode') ? 'dark' : 'light';
-                    applyMode(newMode);
-                    localStorage.setItem('themeMode', newMode);
-                });
-
-                function setupMatrixRain() {
-                    if (matrixCanvasElement && !matrixAnimationId && !bodyElement.classList.contains('light-mode')) {
-                        const ctx = matrixCanvasElement.getContext('2d');
-                        const setupDimensions = () => {
-                            matrixCanvasElement.width = window.innerWidth;
-                            matrixCanvasElement.height = window.innerHeight;
-                        };
-                        setupDimensions();
-
-                        const codeChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789{}[]()<>/\:;"\',.?!@#$%^&*-+=|~_';
-                        const fontSize = 14;
-                        let columns = Math.floor(matrixCanvasElement.width / fontSize);
-                        let yPillars = [];
-
-                        const initializePillars = () => {
-                            yPillars = Array.from({ length: columns }).map(() => Math.random() * matrixCanvasElement.height);
-                        };
-                        initializePillars();
-
-                        const streamCharCount = 18;
-
-                        function drawNewRain() {
-                            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
-                            ctx.fillRect(0, 0, matrixCanvasElement.width, matrixCanvasElement.height);
-                            ctx.font = `${fontSize}px monospace`;
-
-                            for (let i = 0; i < columns; i++) {
-                                for (let j = 0; j < streamCharCount; j++) {
-                                    const char = codeChars.charAt(Math.floor(Math.random() * codeChars.length));
-                                    const yPos = (yPillars[i] - j) * fontSize;
-
-                                    if (yPos < 0 || yPos > matrixCanvasElement.height) continue;
-                                    ctx.fillStyle = (j === 0) ? '#90EE90' : '#7FFF00';
-                                    ctx.fillText(char, i * fontSize, yPos);
-                                }
-                                yPillars[i] += 0.2;
-                                if (yPillars[i] * fontSize > matrixCanvasElement.height + streamCharCount * fontSize && Math.random() > 0.98) {
-                                    yPillars[i] = 0;
-                                }
-                            }
-                            matrixAnimationId = requestAnimationFrame(drawNewRain);
-                        }
-                        drawNewRain();
-
-                        window.addEventListener('resize', () => {
-                            setupDimensions();
-                            columns = Math.floor(matrixCanvasElement.width / fontSize);
-                            initializePillars();
-                        });
-                    }
-                }
-
-                function displayContentStatically() {
-                    console.log("Displaying content statically.");
-                    if (titleElement) titleElement.textContent = "The Ambition";
-                    if (writtenByElement) writtenByElement.textContent = "Written by: Soham Sasan";
-                    
-                    if (narrativeSectionElement) {
-                        narrativeSectionElement.style.visibility = 'visible';
-                        narrativeSectionElement.querySelectorAll('h4, p').forEach(el => {
-                            el.classList.add('matrix-text');
-                            el.style.color = '';
-                        });
-                    }
-
-                    if (personalizedGreetingElement) {
-                        if (storedName) {
-                            personalizedGreetingElement.textContent = `Welcome to "The Ambition", ${storedName}.`;
-                            showResetButton();
-                        } else {
-                            personalizedGreetingElement.textContent = 'Welcome to "The Ambition"!';
-                        }
-                        personalizedGreetingElement.classList.add('matrix-text');
-                        personalizedGreetingElement.style.color = '';
-                    }
-
-                    document.querySelectorAll("#sectionsOfSite li").forEach(li => {
-                        li.style.visibility = 'visible';
-                        let targetElement = li.querySelector('a') || li.querySelector('span.list-item-text');
-                        if (targetElement) targetElement.classList.add('matrix-text');
-                    });
-
-                    if (funFactSectionElement) {
-                        if (!window.currentFunFact) selectAndStoreFunFact();
-                        funFactSectionElement.style.visibility = 'visible';
-                        if (funFactTextElement) {
-                            funFactTextElement.textContent = window.currentFunFact;
-                            funFactTextElement.classList.add('matrix-text');
-                            funFactTextElement.style.color = '';
-                        }
-                    }
-
-                    if (delayedFooterTextElement) {
-                        delayedFooterTextElement.style.opacity = 1;
-                        delayedFooterTextElement.style.visibility = 'visible';
-                    }
-                    
-                    if (skipAnimationButton) skipAnimationButton.style.display = 'none';
-                    sessionStorage.setItem('mainPageAnimated', 'true');
-                }
-
-                function startAnimations() {
-                    console.log("startAnimations: Beginning animation sequence.");
-                    if (skipAnimationButton) {
-                        skipAnimationButton.style.display = 'inline-block';
-                        skipAnimationButton.addEventListener('click', function() {
-                            animationSkipped = true;
-                            displayContentStatically();
-                        });
-                    }
-                    animateTitle();
-                }
-
-                function animateTitle() {
-                    if (!titleElement) return animateWrittenBy();
-                    matrixEffect({
-                        element: titleElement,
-                        finalString: "The Ambition",
-                        charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-                        scrambleCyclesPerChar: 3, charScrambleTime: 40, nextCharDelay: 60,
-                        callback: animateWrittenBy 
-                    });
-                }
-
-                function animateWrittenBy() {
-                    if (!writtenByElement) return animateNarrative(); 
-                    matrixEffect({
-                        element: writtenByElement,
-                        finalString: "Written by: Soham Sasan",
-                        charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-                        scrambleCyclesPerChar: 3, charScrambleTime: 40, nextCharDelay: 60,
-                        callback: animateNarrative 
-                    });
-                }
-
-                function animateNarrative() {
-                    if (!narrativeSectionElement) return animatePersonalizedGreeting(); 
-
-                    narrativeSectionElement.style.visibility = 'visible';
-                    const elementsToAnimate = Array.from(narrativeSectionElement.children);
-                    let elementIndex = 0;
-
-                    function animateNextElement() {
-                        if (animationSkipped) {
-                            return displayContentStatically();
-                        }
-                        if (elementIndex >= elementsToAnimate.length) {
-                            animatePersonalizedGreeting(); 
-                            return;
-                        }
-                        const currentElement = elementsToAnimate[elementIndex];
-                        const originalText = currentElement.textContent;
-                        currentElement.textContent = ''; 
-
-                        matrixEffect({
-                            element: currentElement,
-                            finalString: originalText,
-                            charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*&%$#@!<>?',
-                            scrambleCyclesPerChar: 2, charScrambleTime: 20, nextCharDelay: 20,
-                            callback: () => { elementIndex++; animateNextElement(); }
-                        });
-                    }
-                    animateNextElement();
-                }
-
-                function animatePersonalizedGreeting() {
-                    if (!personalizedGreetingElement) return animateSectionsIntro(); 
-                    personalizedGreetingElement.classList.add('matrix-text');
-                    if (storedName) {
-                        const greetingText = `Welcome to "The Ambition", ${storedName}.`;
-                        matrixEffect({
-                            element: personalizedGreetingElement,
-                            finalString: greetingText,
-                            charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*&%$#@!<>?',
-                            scrambleCyclesPerChar: 3, charScrambleTime: 30, nextCharDelay: 50,
-                            callback: () => { showResetButton(); animateSectionsIntro(); } 
-                        });
-                    } else {
-                        personalizedGreetingElement.textContent = 'Welcome to "The Ambition"!';
-                        animateSectionsIntro(); 
-                    }
-                }
-                
-                function animateSectionsIntro() {
-                    if (!sectionsIntroElement) return animateListItemsSequentially();
-                    matrixEffect({
-                        element: sectionsIntroElement,
-                        finalString: "There are 3 sections of this website. These are: ",
-                        charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-                        scrambleCyclesPerChar: 3, charScrambleTime: 40, nextCharDelay: 60,
-                        callback: animateListItemsSequentially
-                    });
-                }
-
-                function animateListItemsSequentially() {
-                    const listItems = document.querySelectorAll("#sectionsOfSite li");
-                    if (listItems.length === 0) return animateFunFact();
-                    let itemIndex = 0;
-                    function animateNextItem() {
-                        if (itemIndex >= listItems.length) return animateFunFact();
-                        const currentLi = listItems[itemIndex];
-                        let targetElement = currentLi.querySelector('a') || currentLi.querySelector('span.list-item-text') || currentLi;
-                        currentLi.style.visibility = 'visible';
-                        const originalText = targetElement.textContent;
-                        targetElement.classList.add('matrix-text');
-                        targetElement.textContent = '';
-                        matrixEffect({
-                            element: targetElement,
-                            finalString: originalText,
-                            charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*&%$#@!<>?',
-                            scrambleCyclesPerChar: 2, charScrambleTime: 30, nextCharDelay: 40,
-                            callback: () => { itemIndex++; animateNextItem(); }
-                        });
-                    }
-                    animateNextItem();
-                }
-
-                function animateFunFact() {
-                    if (!window.currentFunFact) selectAndStoreFunFact();
-                    if (!funFactSectionElement || !funFactTextElement || !window.currentFunFact) {
-                        displayContentStatically(); 
-                        return;
-                    }
-                    funFactSectionElement.style.visibility = 'visible';
-                    const funFactTitleElement = funFactSectionElement.querySelector('h3');
-                    if (funFactTitleElement) funFactTitleElement.classList.add('matrix-text');
-                    funFactTextElement.classList.add('matrix-text');
-                    funFactTextElement.textContent = '';
-                    matrixEffect({
-                        element: funFactTextElement,
-                        finalString: window.currentFunFact,
-                        charSet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*&%$#@!<>?',
-                        scrambleCyclesPerChar: 2, charScrambleTime: 25, nextCharDelay: 35,
-                        callback: () => {
-                            sessionStorage.setItem('mainPageAnimated', 'true');
-                            if (skipAnimationButton) skipAnimationButton.style.display = 'none';
-                            if (delayedFooterTextElement) {
-                                delayedFooterTextElement.style.opacity = 1;
-                                delayedFooterTextElement.style.visibility = 'visible';
-                            }
-                        }
-                    });
-                }
-
-                function showResetButton() {
-                    if (document.getElementById("resetNameBtn")) return;
-                    const resetButton = document.createElement("button");
-                    resetButton.id = "resetNameBtn";
-                    resetButton.textContent = "Reset your name";
-                    const h3Element = personalizedGreetingElement.parentNode;
-                    if (h3Element && h3Element.parentNode) {
-                        h3Element.parentNode.insertBefore(resetButton, h3Element);
-                    } else {
-                        document.body.appendChild(resetButton);
-                    }
-                    resetButton.addEventListener("click", () => {
-                        sessionStorage.removeItem("sessionUserName");
-                        sessionStorage.removeItem('mainPageAnimated');
-                        location.reload();
-                    });
-                }
-
-                function initializeWeatherMap() {
-                    const mapContainer = document.getElementById('weatherMapContainer');
-                    if (!mapContainer || typeof L === 'undefined') {
-                        console.error("Weather map cannot be initialized. Container or Leaflet missing.");
-                        return;
-                    }
-                    console.log("Initializing Weather Map...");
-                    const map = L.map('weatherMapContainer').setView([20, 0], 2);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    }).addTo(map);
-
-                    const tileCache = new Map();
-                    const CachingTileLayer = L.TileLayer.extend({
-                        createTile: function (coords, done) {
-                            const tile = document.createElement('img');
-                            const key = `${coords.z}_${coords.x}_${coords.y}`;
-                            
-                            if (tileCache.has(key)) {
-                                tile.src = tileCache.get(key);
-                                setTimeout(() => done(null, tile), 0);
-                            } else {
-                                const url = this.getTileUrl(coords);
-                                const img = new Image();
-                                img.crossOrigin = 'anonymous';
-                                img.onload = () => {
-                                    const canvas = document.createElement('canvas');
-                                    canvas.width = 256; canvas.height = 256;
-                                    const ctx = canvas.getContext('2d');
-                                    ctx.drawImage(img, 0, 0);
-                                    const dataURL = canvas.toDataURL('image/png');
-                                    tileCache.set(key, dataURL);
-                                    tile.src = dataURL;
-                                    done(null, tile);
-                                };
-                                img.onerror = (err) => {
-                                    done(err, tile);
-                                };
-                                img.src = url;
-                            }
-                            return tile;
-                        }
-                    });
-
-                    const tempLayer = new CachingTileLayer(
-                        `https://ambition-proxy-server.onrender.com/api/weather-tile?layer=temp_new&z={z}&x={x}&y={y}`, {
-                            attribution: 'Weather data &copy; <a href="https://openweathermap.org/">OpenWeatherMap</a>',
-                            opacity: 0.7
-                        });
-
-                    const cloudsLayer = new CachingTileLayer(
-                        `https://ambition-proxy-server.onrender.com/api/weather-tile?layer=clouds_new&z={z}&x={x}&y={y}`, {
-                            attribution: 'Weather data &copy; <a href="https://openweathermap.org/">OpenWeatherMap</a>',
-                            opacity: 0.6
-                        });
-
-                    const weatherOverlays = { "Temperature": tempLayer, "Clouds": cloudsLayer };
-                    L.control.layers(null, weatherOverlays, { collapsed: false }).addTo(map);
-                    tempLayer.addTo(map);
-                }
-
-                const savedMode = localStorage.getItem('themeMode') || 'dark';
-                applyMode(savedMode);
-                
-                selectAndStoreFunFact();
-
-                if (sessionStorage.getItem('mainPageAnimated') === 'true') {
-                    displayContentStatically();
-                } else {
-                    startAnimations();
-                }
-
-                initializeWeatherMap();
-            });
-            </script>
-    </body>
+        <footer class="rx-footer">
+            <span>© 2026 Soham Sasan · The Ambition</span>
+            <span>Off the clock: <a href="lab.html">the Lab</a> has LLM experiments, games, and a live weather map.</span>
+        </footer>
+    </main>
+</body>
 </html>

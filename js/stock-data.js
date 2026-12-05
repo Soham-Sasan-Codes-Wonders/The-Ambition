@@ -12,43 +12,82 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
     stockDataContainer.innerHTML = '';
+    if (typeof Chart === 'undefined') {
+        stockDataContainer.textContent = 'Market charts could not load. Check your connection and reload this page.';
+        console.error('Market charts could not be initialized because Chart.js is unavailable.');
+        return;
+    }
     const selectedKeys = ['dow-jones', 'sp-500', 'nasdaq'];
     const chartInstances = {};
+    const chartStatuses = {};
+
+    function getChartColors() {
+        const styles = getComputedStyle(document.body);
+        const isDark = document.body.classList.contains('dark-mode');
+        return {
+            text: styles.getPropertyValue('--ink').trim() || '#192d3b',
+            grid: styles.getPropertyValue('--line').trim() || '#d3dcd9',
+            positive: styles.getPropertyValue('--accent-strong').trim() || '#27646a',
+            negative: isDark ? '#e5a292' : '#b9634d'
+        };
+    }
+
+    document.addEventListener('themechange', () => {
+        const colors = getChartColors();
+        Object.values(chartInstances).forEach((chart) => {
+            chart.options.plugins.legend.labels.color = colors.text;
+            chart.options.scales.x.ticks.color = colors.text;
+            chart.options.scales.x.grid.color = colors.grid;
+            chart.options.scales.y.ticks.color = colors.text;
+            chart.options.scales.y.grid.color = colors.grid;
+            const lastValue = chart.data.datasets[0].data.at(-1);
+            const firstValue = chart.data.datasets[0].data[0];
+            const lineColor = Number.isFinite(lastValue) && lastValue >= firstValue
+                ? colors.positive
+                : colors.negative;
+            chart.data.datasets[0].borderColor = lineColor;
+            chart.data.datasets[0].backgroundColor = lineColor;
+            chart.update('none');
+        });
+    });
 
     selectedKeys.forEach(key => {
         const stockInfo = stockSymbols[key];
         if (!stockInfo) return;
 
         const chartWrapper = document.createElement('div');
-        chartWrapper.style.marginBottom = '30px';
-
         const title = document.createElement('h3');
         title.textContent = stockInfo.name;
-        title.style.color = 'white';
-        title.style.fontFamily = 'Arial, sans-serif';
-        title.style.marginBottom = '8px';
+        title.className = 'market-chart-title';
+
+        const status = document.createElement('p');
+        status.className = 'market-chart-status';
+        status.setAttribute('role', 'status');
+        status.textContent = 'Loading historical market data…';
 
         const canvas = document.createElement('canvas');
         canvas.id = `marketChart-${key}`;
-        canvas.style.width = '300px';
-        canvas.style.height = '160px';
+        canvas.setAttribute('aria-label', `${stockInfo.name} monthly closing prices`);
 
         chartWrapper.appendChild(title);
+        chartWrapper.appendChild(status);
         chartWrapper.appendChild(canvas);
         stockDataContainer.appendChild(chartWrapper);
+        chartStatuses[key] = status;
 
         const ctx = canvas.getContext('2d');
+        const colors = getChartColors();
 
         chartInstances[key] = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: [],
                 datasets: [{
-                    label: 'Monthly Closing Prices',
+                    label: 'Monthly Adjusted Close',
                     data: [],
                     fill: false,
-                    borderColor: 'green',
-                    backgroundColor: 'green',
+                    borderColor: colors.positive,
+                    backgroundColor: colors.positive,
                     pointRadius: 3,
                     pointHoverRadius: 6,
                     tension: 0.2
@@ -60,25 +99,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 plugins: {
                     legend: {
                         labels: {
-                            color: 'white'
+                            color: colors.text
                         }
                     },
-                    background: {
-                        color: 'black'
-                    }
                 },
                 scales: {
                     x: {
-                        ticks: { color: 'white' },
+                        ticks: { color: colors.text },
                         grid: {
-                            color: '#333'
+                            color: colors.grid
                         }
                     },
                     y: {
                         beginAtZero: false,
-                        ticks: { color: 'white' },
+                        ticks: { color: colors.text },
                         grid: {
-                            color: '#333'
+                            color: colors.grid
                         }
                     }
                 },
@@ -97,15 +133,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(`HTTP error! status: ${response.status} for ${symbol}`);
             }
             const data = await response.json();
-            console.log(`Raw API response for ${symbol}:`, JSON.stringify(data, null, 2));
-
-            if (data && data.status === "ok" && Array.isArray(data.values)) {
+            const alphaVantageSeries = data["Monthly Adjusted Time Series"] || data["Monthly Time Series"];
+            if (alphaVantageSeries && typeof alphaVantageSeries === 'object') {
+                const entries = Object.entries(alphaVantageSeries).reverse();
+                const dates = entries.map(([date]) => date);
+                const closingPrices = entries.map(([, values]) =>
+                    Number(values["5. adjusted close"] ?? values["4. close"] ?? values.close)
+                );
+                if (!closingPrices.length || closingPrices.some((price) => !Number.isFinite(price))) {
+                    return { error: 'The stock service returned incomplete monthly prices.' };
+                }
+                return { dates, closingPrices };
+            } else if (data && data.status === "ok" && Array.isArray(data.values)) {
                 const reversed = data.values.slice().reverse(); // oldest to newest
                 const dates = reversed.map(entry => entry.datetime);
                 const closingPrices = reversed.map(entry => parseFloat(entry.close));
+                if (!closingPrices.length || closingPrices.some((price) => !Number.isFinite(price))) {
+                    return { error: 'The stock service returned incomplete monthly prices.' };
+                }
                 return { dates, closingPrices };
-            } else if (data.code || data.message) {
-                return { error: data.message || "API returned an error." };
+            } else if (data.Note || data.Information || data["Error Message"] || data.code || data.message) {
+                return { error: data.Note || data.Information || data["Error Message"] || data.message || "The stock provider returned an error." };
             } else {
                 return { error: 'Unexpected API response format.' };
             }
@@ -132,7 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data && !data.error) {
                 const { dates, closingPrices } = data;
 
-                const overallColor = closingPrices[closingPrices.length - 1] >= closingPrices[0] ? 'limegreen' : 'red';
+                const colors = getChartColors();
+                const overallColor = closingPrices[closingPrices.length - 1] >= closingPrices[0] ? colors.positive : colors.negative;
 
                 const chart = chartInstances[key];
                 if (chart) {
@@ -142,9 +191,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     chart.data.datasets[0].backgroundColor = overallColor;
                     chart.update();
                 }
+                chartStatuses[key].textContent = `Adjusted monthly prices through ${dates[dates.length - 1]}.`;
             } else if (data && data.error) {
-                console.warn(`Error fetching historical data for ${stockInfo.name}: ${data.note ? data.note : data.error}`);
+                chartStatuses[key].textContent = `Market data unavailable: ${data.error}`;
+                console.warn(`Error fetching historical data for ${stockInfo.name}: ${data.error}`);
             } else {
+                chartStatuses[key].textContent = 'No market data was returned.';
                 console.warn(`No data returned for ${stockInfo.name}`);
             }
 
@@ -155,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cacheData = {};
         selectedKeys.forEach(key => {
             const chart = chartInstances[key];
-            if (chart) {
+            if (chart && chart.data.labels.length) {
                 cacheData[key] = {
                     dates: chart.data.labels,
                     closingPrices: chart.data.datasets[0].data
@@ -170,22 +222,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cache = sessionStorage.getItem('etfChartData');
     if (cache) {
-        const parsed = JSON.parse(cache);
-        const maxAge = 10 * 60 * 1000; // 10 minutes
-        if (Date.now() - parsed.timestamp < maxAge) {
-            console.log("Loading ETF data from session cache...");
-            Object.entries(parsed.data).forEach(([key, { dates, closingPrices }]) => {
-                const overallColor = closingPrices[closingPrices.length - 1] >= closingPrices[0] ? 'limegreen' : 'red';
-                const chart = chartInstances[key];
-                if (chart) {
-                    chart.data.labels = dates;
-                    chart.data.datasets[0].data = closingPrices;
-                    chart.data.datasets[0].borderColor = overallColor;
-                    chart.data.datasets[0].backgroundColor = overallColor;
-                    chart.update();
-                }
-            });
-            return;
+        try {
+            const parsed = JSON.parse(cache);
+            const validCache = parsed?.data &&
+                selectedKeys.every((key) => {
+                    const series = parsed.data[key];
+                    return Array.isArray(series?.dates) && series.dates.length > 0 &&
+                        Array.isArray(series.closingPrices) && series.closingPrices.length === series.dates.length &&
+                        series.closingPrices.every(Number.isFinite);
+                });
+            const maxAge = 10 * 60 * 1000;
+            if (validCache && Date.now() - parsed.timestamp < maxAge) {
+                console.log("Loading ETF data from session cache...");
+                Object.entries(parsed.data).forEach(([key, { dates, closingPrices }]) => {
+                    const colors = getChartColors();
+                    const overallColor = closingPrices[closingPrices.length - 1] >= closingPrices[0] ? colors.positive : colors.negative;
+                    const chart = chartInstances[key];
+                    if (chart) {
+                        chart.data.labels = dates;
+                        chart.data.datasets[0].data = closingPrices;
+                        chart.data.datasets[0].borderColor = overallColor;
+                        chart.data.datasets[0].backgroundColor = overallColor;
+                        chart.update();
+                    }
+                    chartStatuses[key].textContent = `Showing adjusted monthly prices through ${dates[dates.length - 1]}.`;
+                });
+                setInterval(updateAllStocks, 5 * 60 * 1000);
+                return;
+            }
+        } catch (error) {
+            console.warn('Ignoring unreadable market-data cache:', error);
+            sessionStorage.removeItem('etfChartData');
         }
     }
     updateAllStocks();

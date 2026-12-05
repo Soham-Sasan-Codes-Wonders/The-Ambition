@@ -1,76 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Facial Recognition</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Face Expression Demo</title>
     <link href="../css-section/faceRecognition.css" rel="stylesheet" type="text/css">
+    <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+    <script src="../js/site-nav.js" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="../js/face-recognition.js" defer></script>
 </head>
 <body>
-    <video id="video" autoplay muted playsinline width="900" height="1000"></video>
-    <div id="moodLabel">Detecting mood...</div>
-    <script>
-        const video = document.getElementById('video');
-        const moodLabel = document.getElementById('moodLabel');
-
-        async function setupCamera() {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
-            video.srcObject = stream;
-        }
-
-        async function loadModels() {
-            const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
-            await Promise.all([
-            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-            faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL),
-            ]);
-        }
-
-        function getDominantExpression(expressions) {
-            let maxValue = 0;
-            let dominant = '';
-            for (const [expression, value] of Object.entries(expressions)) {
-            if (value > maxValue) {
-                maxValue = value;
-                dominant = expression;
-            }
-            }
-            return dominant;
-        }
-
-        async function detectMood() {
-            const detection = await faceapi
-            .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
-            .withFaceExpressions();
-
-            if (detection?.expressions) {
-            const mood = getDominantExpression(detection.expressions);
-            moodLabel.textContent = `Mood: ${mood}`;
-            applyThemeForMood(mood);
-            }
-
-            requestAnimationFrame(detectMood);
-        }
-
-        function applyThemeForMood(mood) {
-            const body = document.body;
-            body.className = ''; // Reset
-            body.classList.add(`theme-${mood}`);
-        }
-
-        // Init
-        window.onload = () => {
-          loadModels().then(setupCamera).then(() => {
-            video.addEventListener('play', detectMood);
-          });
-        };
-
-        window.addEventListener('error', (e) => {
-          console.error('Global Error:', e.message);
-        });
-
-        window.addEventListener('unhandledrejection', (e) => {
-          console.error('Unhandled Promise:', e.reason);
-        });
-    </script>
+    <main class="site-page face-page">
+        <p class="eyebrow">Browser experiment · on-device</p>
+        <h1>Face Expression Demo</h1>
+        <p class="face-intro">Try an on-device expression-classification experiment. A stronger face detector and short rolling average help with detection and flicker; the model's emotion guesses are still experimental, can be biased, and are not a reliable measure of anyone's inner state.</p>
+        <div class="face-demo">
+            <div class="face-video-wrap">
+                <video id="video" muted playsinline aria-label="Local camera preview"></video>
+                <div class="face-camera-placeholder" id="camera-placeholder">Camera is off until you choose Start camera.</div>
+            </div>
+            <div class="face-controls">
+                <p id="cameraStatus" role="status" aria-live="polite">Ready. Start the camera when you are ready.</p>
+                <p id="moodLabel">Expression estimate: waiting for camera</p>
+                <div class="face-actions">
+                    <button id="startCameraBtn" type="button">Start camera</button>
+                    <button id="stopCameraBtn" type="button" disabled>Stop camera</button>
+                </div>
+                <p class="face-privacy">Camera access requires permission and a secure page (HTTPS or localhost). No video or face image is uploaded.</p>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

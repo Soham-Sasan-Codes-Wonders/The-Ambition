@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
             Home - Tic Tac Toe
         </title>
         <link href="../css-section/tictactoe.css" rel="stylesheet" type="text/css">
-        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <style>
             body {
-                background-color: #000;
-                color: #0f0;
-                font-family: 'Press Start 2P', monospace;
+                background-color: var(--page);
+                color: var(--ink);
+                font-family: "Avenir Next", Avenir, Inter, ui-sans-serif, system-ui, sans-serif;
                 text-align: center;
                 padding: 20px;
             }
 
             h1 {
-                color: #0ff;
+                color: var(--accent-strong);
                 margin-bottom: 20px;
             }
 
@@ -31,9 +32,9 @@
             .cell {
                 width: 80px;
                 height: 80px;
-                background: #111;
-                color: #0f0;
-                border: 2px solid #0f0;
+                background: var(--surface);
+                color: var(--accent-strong);
+                border: 2px solid var(--line);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -44,7 +45,7 @@
             }
 
             .cell:hover {
-                background-color: #033;
+                background-color: var(--accent-soft);
             }
 
             .cell.played {
@@ -57,14 +58,14 @@
             }
 
             .cell.win {
-                background-color: #0f0 !important;
-                color: #000;
+                background-color: var(--accent) !important;
+                color: var(--ink);
             }
 
             #scoreboard {
                 font-size: 0.8em;
                 margin-bottom: 20px;
-                color: #fff;
+                color: var(--ink);
             }
 
             #status, #streak {
@@ -73,22 +74,24 @@
             }
 
             button {
-                background-color: #0f0;
-                color: #000;
+                background-color: var(--accent-strong);
+                color: #fff;
                 border: none;
                 padding: 8px 16px;
                 margin: 5px;
-                font-family: 'Press Start 2P', monospace;
-                font-size: 0.6em;
+                font-family: inherit;
+                font-size: 0.82em;
                 cursor: pointer;
-                border-radius: 5px;
+                border-radius: 9px;
                 transition: background 0.2s;
             }
 
             button:hover {
-                background-color: #5f5;
+                background-color: var(--ink);
             }
         </style>
+        <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+        <script src="../js/site-nav.js" defer></script>
     </head>
     <body>
         <h1>Tic-Tac-Toe Game!</h1>

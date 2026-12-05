@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive AI risk-model project comparing commodity performance with equity and bond proxies."
+    />
+    <title>Decision Lab | Cross-Asset Risk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/site.css?v=20261112-1" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src="data/dashboard-data.js?v=20261111-1" defer></script>
+    <script src="assets/site.js?v=20261112-1" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cross-Asset Risk Brief home">
+        <span class="brand-mark">CA</span>
+        <span>CROSS-ASSET DECISION LAB</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="status" id="freshness-status"><span class="status-dot"></span><span id="freshness-label">CHECKING DATA</span></span>
+        <span class="source-date" id="source-date">Loading snapshot</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div>
+          <p class="eyebrow">AI RISK MODEL <span>DECISION LAB · 30D</span></p>
+          <h1>Make the model prove it.</h1>
+          <p class="intro-copy">
+            Compare commodity proxies with equity and fixed-income markets, then replay held-out predictions against what actually happened. The estimate is relative outperformance, not the chance of a positive return.
+          </p>
+        </div>
+        <div class="horizon-mark" aria-label="30 calendar day horizon">
+          <span class="horizon-number">30</span>
+          <span class="horizon-label">CALENDAR<br />DAYS</span>
+        </div>
+      </section>
+
+      <details class="glossary">
+        <summary><span>New to risk metrics?</span><span class="glossary-action">OPEN DEFINITIONS</span></summary>
+        <div class="glossary-grid">
+          <div><strong>Return</strong><p>How much an investment gained or lost over a period.</p></div>
+          <div><strong>Volatility</strong><p>How much returns have varied. Higher volatility does not guarantee a loss.</p></div>
+          <div><strong>Drawdown</strong><p>How far an investment has fallen from its recent peak.</p></div>
+          <div><strong>30-day VaR-like</strong><p>The historical 5th-percentile return: 5% of observed windows were worse.</p></div>
+          <div><strong>30-day CVaR-like</strong><p>The average return among the historically worst 5% of windows.</p></div>
+          <div><strong>Outperformance probability</strong><p>The chance the selected commodity beat its benchmark, even if both lost value.</p></div>
+          <div><strong>Brier score</strong><p>A probability-forecast error score. Lower is better; compare it with the baseline.</p></div>
+          <div><strong>ROC AUC</strong><p>How well a model ranks outcomes. 0.50 is chance-level ranking.</p></div>
+        </div>
+      </details>
+
+      <section class="comparison-section" aria-labelledby="comparison-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 <span>COMPARISON</span></p>
+            <h2 id="comparison-title">Choose the pair</h2>
+          </div>
+          <p class="section-note">Historical ETF proxies · USD perspective</p>
+        </div>
+        <div class="comparison-controls">
+          <label>
+            <span>COMMODITY</span>
+            <select id="commodity-select" aria-label="Commodity proxy"></select>
+          </label>
+          <span class="versus-mark" aria-hidden="true">vs</span>
+          <label>
+            <span>MARKET BENCHMARK</span>
+            <select id="benchmark-select" aria-label="Market benchmark"></select>
+          </label>
+          <label class="model-control">
+            <span>MODEL CANDIDATE</span>
+            <select id="model-select" aria-label="Forecast model"></select>
+          </label>
+          <div class="horizon-chip"><span class="mini-dot"></span> 30-DAY OUTCOME</div>
+        </div>
+      </section>
+
+      <section class="trend-section" aria-labelledby="trend-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RECENT MARKET PATH <span>30 CALENDAR DAYS</span></p>
+            <h2 id="trend-title">How the pair moved</h2>
+          </div>
+          <p class="section-note">Adjusted returns rebased to 0% at the start of the window</p>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-legend" aria-hidden="true" id="market-chart-legend"></div>
+          <div class="chart-frame market-chart-frame"><canvas id="market-chart" aria-label="Commodity and benchmark adjusted returns over the last 30 calendar days"></canvas></div>
+          <p class="chart-footnote" id="market-chart-note">Trailing market performance, not the model's forward-looking estimate.</p>
+        </div>
+      </section>
+
+      <section class="forecast-band" aria-labelledby="forecast-title">
+        <div class="forecast-main">
+          <p class="eyebrow"><span id="model-name">MODEL ESTIMATE</span> <span id="forecast-asof">—</span></p>
+          <div class="probability-line">
+            <strong id="probability">—</strong>
+            <span id="probability-copy">probability the commodity proxy outperforms</span>
+          </div>
+          <h2 id="forecast-title" class="visually-hidden">Estimated relative performance</h2>
+        </div>
+        <div class="forecast-context">
+          <span class="context-label">OTHER MODEL ESTIMATE</span>
+          <strong id="challenger-probability">—</strong>
+          <p id="challenger-name">—</p>
+          <span class="context-label baseline-label">BRIER VS. BASELINE</span>
+          <strong id="base-rate-delta">—</strong>
+          <p id="forecast-caption">Out-of-sample walk-forward estimate. Not a trade signal.</p>
+        </div>
+      </section>
+
+      <aside class="evidence-notice" id="evidence-notice" role="note">
+        <span class="notice-mark">!</span>
+        <p id="evidence-copy">Loading model evidence…</p>
+      </aside>
+
+      <section class="decision-lab" aria-labelledby="decision-lab-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DECISION LAB <span>HISTORICAL REPLAY</span></p>
+            <h2 id="decision-lab-title">Would you have trusted this forecast?</h2>
+          </div>
+          <p class="section-note">Replay real, out-of-sample monthly predictions</p>
+        </div>
+        <p class="decision-lab-intro">Move through the held-out test months. Each point compares what the model estimated with the observed share of 30-day outcomes in that month. The test data was not used to fit that fold.</p>
+        <div class="replay-controls">
+          <label class="replay-range-label" for="replay-month">
+            <span>TEST MONTH</span>
+            <input id="replay-month" type="range" min="0" max="0" value="0" step="1" disabled />
+            <output id="replay-month-label" for="replay-month">Loading…</output>
+          </label>
+          <div class="replay-presets" aria-label="Jump to an illustrative month">
+            <button type="button" data-replay-preset="closest">Closest call</button>
+            <button type="button" data-replay-preset="overconfident">Largest miss</button>
+            <button type="button" data-replay-preset="strong">Most extreme estimate</button>
+          </div>
+        </div>
+        <div class="replay-result" aria-live="polite" aria-atomic="true">
+          <div class="replay-outcome">
+            <span class="context-label">MODEL ESTIMATE</span>
+            <strong id="replay-probability">—</strong>
+            <p id="replay-direction">—</p>
+          </div>
+          <div class="replay-comparison">
+            <div><span>Historical base rate</span><strong id="replay-baseline">—</strong></div>
+            <div><span>Observed outperformance</span><strong id="replay-observed">—</strong></div>
+            <div><span>Absolute forecast error</span><strong id="replay-error">—</strong></div>
+          </div>
+          <p class="replay-reflection" id="replay-reflection">Choose a month to inspect the forecast.</p>
+        </div>
+        <p class="replay-caveat">Monthly observed rates aggregate overlapping 30-day outcomes, so months are not independent trials. This replay describes model behavior; it is not a forecast of current markets or a trading recommendation.</p>
+      </section>
+
+      <section class="ai-brief-section" aria-labelledby="ai-brief-title">
+        <div class="ai-brief-heading">
+          <div>
+            <p class="eyebrow">AI COMMENTARY <span>GROUNDED IN THIS SNAPSHOT</span></p>
+            <h2 id="ai-brief-title">Model-assisted risk brief</h2>
+          </div>
+          <span class="ai-label">LLM EXPLAINS · MODEL FORECASTS</span>
+        </div>
+        <div id="ai-brief-content" class="ai-brief-content" aria-live="polite">
+          <p>Loading the evidence-based note…</p>
+        </div>
+        <p id="ai-brief-meta" class="ai-brief-meta">Qualitative commentary may be inaccurate; use the cited metrics as the source of record.</p>
+      </section>
+
+      <section class="score-strip" aria-label="Model performance summary">
+        <article class="score-item">
+          <span class="score-label" id="selected-brier-label">SELECTED MODEL BRIER</span>
+          <strong id="brier-score">—</strong>
+          <small id="brier-vs-baseline">—</small>
+        </article>
+        <article class="score-item">
+          <span class="score-label" id="challenger-brier-label">CHALLENGER BRIER</span>
+          <strong id="challenger-brier">—</strong>
+          <small id="challenger-brier-vs-baseline">—</small>
+        </article>
+        <article class="score-item">
+          <span class="score-label">ROC AUC</span>
+          <strong id="roc-auc">—</strong>
+          <small>0.50 = chance ranking</small>
+        </article>
+        <article class="score-item">
+          <span class="score-label">TEST WINDOWS</span>
+          <strong id="test-windows">—</strong>
+          <small id="test-window-dates">—</small>
+        </article>
+        <article class="score-item score-item-accent">
+          <span class="score-label">ABSOLUTE DOWNSIDE</span>
+          <strong id="selected-loss-risk">—</strong>
+          <small id="selected-loss-risk-caption">Probability of a negative 30-day return</small>
+        </article>
+      </section>
+
+      <section class="risk-section" aria-labelledby="risk-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 <span>RISK PROFILE</span></p>
+            <h2 id="risk-title">What the history says</h2>
+          </div>
+          <p class="section-note">Trailing volatility · drawdown · historical downside</p>
+        </div>
+        <div class="risk-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PROXY</th>
+                <th>21D RETURN</th>
+                <th>21D VOL. (ANN.)</th>
+                <th>1Y DRAWDOWN</th>
+                <th>MODEL P(LOSS)</th>
+                <th>30D 5TH PCTL.</th>
+                <th>WORST 5% AVG.</th>
+              </tr>
+            </thead>
+            <tbody id="risk-table-body"></tbody>
+          </table>
+        </div>
+        <p class="table-footnote" id="risk-sample-note">Historical downside estimates are descriptive, not forecasts.</p>
+        <p class="table-footnote" id="loss-model-note">Loss probabilities are a separate calibrated logistic model, tested against a historical-prevalence baseline.</p>
+      </section>
+
+      <section class="record-section" aria-labelledby="record-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 <span>OUT-OF-SAMPLE RECORD</span></p>
+            <h2 id="record-title">How it held up over time</h2>
+          </div>
+          <p class="section-note">Six expanding-window test periods · 30-session purge</p>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-legend" aria-hidden="true">
+            <span><i class="legend-model"></i> MODEL</span>
+            <span><i class="legend-base"></i> BASE RATE</span>
+            <span><i class="legend-observed"></i> OBSERVED</span>
+          </div>
+          <div class="chart-frame"><canvas id="record-chart" aria-label="Monthly model probabilities and realized outcomes"></canvas></div>
+          <p class="chart-footnote">Monthly averages of overlapping 30-day outcomes; adjacent points are not independent.</p>
+        </div>
+        <div class="tables-grid">
+          <div>
+            <h3>Test-period scorecard</h3>
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead><tr><th>WINDOW</th><th>TEST PERIOD</th><th>MODEL BRIER</th><th>BASELINE</th><th>AUC</th></tr></thead>
+                <tbody id="fold-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Probability calibration</h3>
+            <p class="calibration-copy">Within each probability band, compare the estimate with how often the commodity actually outperformed.</p>
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead><tr><th>MODEL BAND</th><th>MEAN PREDICTED</th><th>OBSERVED</th><th>N</th></tr></thead>
+                <tbody id="calibration-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="universe-section" aria-labelledby="universe-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 <span>PROXY UNIVERSE</span></p>
+            <h2 id="universe-title">Nine instruments, three sleeves</h2>
+          </div>
+          <p class="section-note">ETF prices are proxies, not pure asset indices</p>
+        </div>
+        <div class="universe-grid" id="universe-grid"></div>
+      </section>
+
+      <footer class="page-footer">
+        <div>
+          <span class="footer-title">CROSS-ASSET RISK BRIEF</span>
+          <p>Educational model project. Probabilities describe historical model outputs, not personal investment advice.</p>
+        </div>
+        <div class="footer-meta">
+          <span id="data-range">—</span>
+          <span>DATA: YAHOO FINANCE ADJUSTED CLOSE</span>
+        </div>
+        <p class="footer-limitations">
+          International bond ETF returns include currency effects. BWX is diversified across developed markets, not euro-only. DBC tracks commodity futures, not spot prices. Provider data can be revised; the public chart endpoint is unofficial and may change. Historical tail estimates overlap and should not be treated as independent samples.
+        </p>
+      </footer>
+    </main>
+
+    <div class="load-error" id="load-error" hidden>
+      <strong>Snapshot unavailable</strong>
+      <p>The bundled snapshot could not be loaded. Open this site through HTTP(S), and make sure the deployment includes <code>risk-model/dashboard/data/dashboard.json</code>. Rebuilding the model pipeline is not required to view the included snapshot.</p>
+    </div>
+  </body>
+</html>
