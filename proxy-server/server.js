@@ -3,6 +3,12 @@ const express = require('express');
 const axios = require('axios');
 const { createDecodedRouter } = require('./decoded');
 const app = express();
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  next();
+});
 const PORT = process.env.PORT || 3000;
 
 app.set('trust proxy', 1);
@@ -178,26 +184,27 @@ app.use('/api/decoded', createDecodedRouter());
 
 app.get('/api/stock', async (req, res) => {
   const { symbol } = req.query;
-  const apiKey = process.env.ALPHAVANTAGE_KEY;
+  const apiKey = process.env.TWELVE_DATA_KEY;
   const allowedSymbols = new Set(['DIA', 'SPY', 'QQQ']);
   if (typeof symbol !== 'string' || !allowedSymbols.has(symbol.toUpperCase())) {
     return res.status(400).json({ error: 'Unsupported market symbol.' });
   }
   if (!apiKey) {
-    return res.status(503).json({ error: 'Market data is not configured. Set ALPHAVANTAGE_KEY on the API host.' });
+    return res.status(503).json({ error: 'Market data is not configured. Set TWELVE_DATA_KEY on the API host.' });
   }
   try {
-    const response = await axios.get(`https://www.alphavantage.co/query`, {
+    const response = await axios.get(`https://api.twelvedata.com/time_series`, {
       params: {
-        function: 'TIME_SERIES_MONTHLY_ADJUSTED',
         symbol: symbol.toUpperCase(),
+        interval: '1day',
+        outputsize: 100,
         apikey: apiKey
       },
       timeout: 10000
     });
     res.json(response.data);
   } catch (error) {
-    console.error('Stock API error:', error.response?.data || error.message);
+    console.error('Twelve Data API error:', error.response?.data || error.message);
     res.status(500).json({ error: 'Failed to fetch stock data' });
   }
 });

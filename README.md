@@ -91,7 +91,7 @@ For quick responses, keep the model loaded, choose a quantized model that your c
 
 The map uses CARTO basemap tiles, so it does not depend on OpenStreetMap's volunteer tile servers. Temperature and cloud layers use the existing Render proxy and OpenWeatherMap. Set `OPENWEATHERMAP_API_KEY` in the Render API service environment to your OpenWeatherMap key; the older `OPENWEATHERMAP_KEY` name remains supported. The key must be active for the OpenWeatherMap map-tile API. Keep it on the server, not in portfolio JavaScript.
 
-The market snapshot uses the existing Alpha Vantage proxy. Its Render service needs `ALPHAVANTAGE_KEY`. Both keys are configured in Render's Environment settings, not in source files.
+The market snapshot uses the proxy's Twelve Data route. Its Render service needs `TWELVE_DATA_KEY`. Both keys are configured in Render's Environment settings, not in source files.
 
 ## Writing a take on a 10-K, Decoded company
 
