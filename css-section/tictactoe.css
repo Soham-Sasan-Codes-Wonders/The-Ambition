@@ -1,70 +1,161 @@
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to bottom right, #2180c4, #ffffff);
-    color: #333;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 40px;
-    min-height: 100vh;
+/* Tic-tac-toe. Loaded after site.css; tokens only.
+   Board is drawn as a ruled 3x3 grid (inner lines only), the score as a
+   small mono ledger beside it. No scale/lift animations. */
+
+.ttt-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "game score";
+    gap: 24px clamp(32px, 6vw, 72px);
+    align-items: start;
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
 }
 
-h1 {
-    margin-bottom: 20px;
-    font-size: 2.2em;
+#game {
+    grid-area: game;
 }
 
+#scoreboard {
+    grid-area: score;
+    min-width: 0;
+}
+
+/* ---------- Board ---------- */
 #board {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
-    grid-template-rows: repeat(3, 100px);
-    gap: 8px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(3, 96px);
+    grid-template-rows: repeat(3, 96px);
+    gap: 0;
 }
 
 .cell {
-    width: 100px;
-    height: 100px;
-    background-color: #ffffff;
-    border: 2px solid #90caf9;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.5em;
-    font-weight: bold;
-    color: #1565c0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1;
     cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
     user-select: none;
+    transition: background-color var(--ease);
+}
+
+/* Inner grid lines only */
+.cell:not(:nth-child(3n)) {
+    border-right: 1px solid var(--rule);
+}
+
+.cell:nth-child(-n + 6) {
+    border-bottom: 1px solid var(--rule);
 }
 
 .cell:hover {
-    background-color: #257ab7;
-    transform: scale(1.05);
+    background-color: var(--surface-muted);
 }
 
-.cell.disabled {
-    pointer-events: none;
-    opacity: 0.6;
+.cell:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -3px;
+}
+
+.cell.played {
+    animation: ttt-in 120ms ease-out;
+}
+
+@keyframes ttt-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cell.win,
+.cell.win:hover {
+    background-color: var(--accent-strong);
+    color: var(--on-accent);
+}
+
+.cell.win:focus-visible {
+    outline-color: var(--accent);
 }
 
 #status {
-    font-size: 1.2em;
-    margin-bottom: 20px;
+    margin: 16px 0 12px;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.85rem;
 }
 
-#restartBtn {
-    background-color: #fdfdfd;
-    color: rgb(140, 49, 49);
-    border: none;
-    padding: 10px 20px;
-    font-size: 1em;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+/* ---------- Score ledger ---------- */
+.ttt-score {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-bottom: 1px solid var(--line);
 }
 
-#restartBtn:hover {
-    background-color: #42a5f5;
+.ttt-score > div {
+    padding: 4px 16px 14px;
+    border-left: 1px solid var(--line);
+}
+
+.ttt-score > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.ttt-score dt {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ttt-score dd {
+    margin: 6px 0 0;
+    color: var(--accent-strong);
+    font-family: var(--mono);
+    font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+#streak {
+    margin: 12px 0 20px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.ttt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 720px) {
+    .ttt-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "game"
+            "score";
+    }
+}
+
+@media (max-width: 400px) {
+    #board {
+        grid-template-columns: repeat(3, 84px);
+        grid-template-rows: repeat(3, 84px);
+    }
 }

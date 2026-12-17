@@ -1,62 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
-body {
-background: radial-gradient(#7fd36a, #dfb88c);
-font-family: 'Roboto', sans-serif;
+/* CAPTCHA demo. Loaded after site.css (which frames #captchaBackground as a
+   ruled panel). This file left-aligns the page and the panel contents. */
+
+.captcha-note {
+    max-width: var(--measure);
+    margin: 0 0 28px;
+    color: var(--muted);
 }
+
 #captchaBackground {
- height: 220px;
- width: 250px;
- background-color: #312868;
- display: flex;
- align-items: center;
- justify-content: center;
- flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: min(100%, 360px);
 }
-#captchaHeading {
- color: white;
-}
+
 #captcha {
- height: 80%;
- width: 80%;
- font-size: 30px;
- letter-spacing: 3px;
- margin: auto;
- display: block;
- top: 0;
- bottom: 0;
- left: 0;
- right: 0;
+    display: block;
+    margin: 0 0 6px;
 }
-.center {
- display: flex;
- flex-direction: column;
- align-items: center;
+
+#captchaBackground label {
+    font-weight: 500;
 }
-#submitButton {
- margin-top: 2em;
- margin-bottom: 2em;
- background-color: #08e5ff;
- border: 0px;
- font-weight: bold;
-}
-#refreshButton {
- background-color: #08e5ff;
- border: 0px;
- font-weight: bold;
-}
+
 #textBox {
- height: 25px;
+    width: 100%;
+    font-family: var(--mono);
+    letter-spacing: 0.12em;
 }
+
+#buttons {
+    margin: 4px 0 0;
+}
+
+/* Submit is the primary action: green fill (overrides the outlined default) */
+#submitButton {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    color: var(--on-accent);
+}
+
+#submitButton:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--page);
+}
+
+#output:empty {
+    min-height: 0;
+    padding: 0;
+}
+
 .incorrectCaptcha {
- color: #FF0000;
+    color: var(--neg);
 }
+
 .correctCaptcha {
- color: #7FFF00;
-}
-h5{
-    background-color:cornflowerblue;
-    text-align: right;
-}
-.disableClick{
-    pointer-events: none;
+    color: var(--pos);
+    font-weight: 600;
 }

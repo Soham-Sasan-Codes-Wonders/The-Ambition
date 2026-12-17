@@ -1,1 +1,4 @@
 proxy-server/.env
+.DS_Store
+__pycache__/
+tools/annual-report-decoder/.cache/

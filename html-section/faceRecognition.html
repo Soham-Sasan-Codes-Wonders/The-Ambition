@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Face Expression Demo</title>
-    <link href="../css-section/faceRecognition.css" rel="stylesheet" type="text/css">
-    <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+    <title>Face expression demo | Soham Sasan</title>
+    <link rel="icon" type="image/png" href="../favicons/matrix.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <link rel="stylesheet" href="../css-section/faceRecognition.css">
     <script src="../js/site-nav.js" defer></script>
     <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
     <script src="../js/face-recognition.js" defer></script>
@@ -13,21 +17,21 @@
 <body>
     <main class="site-page face-page">
         <p class="eyebrow">Browser experiment · on-device</p>
-        <h1>Face Expression Demo</h1>
-        <p class="face-intro">Try an on-device expression-classification experiment. A stronger face detector and short rolling average help with detection and flicker; the model's emotion guesses are still experimental, can be biased, and are not a reliable measure of anyone's inner state.</p>
+        <h1>Face expression demo</h1>
+        <p class="face-intro">This runs an expression classifier on your device. A stronger face detector and a short rolling average cut down on missed faces and flicker. The emotion guesses are still experimental and can be biased, so don't read them as a real measure of how anyone feels.</p>
         <div class="face-demo">
             <div class="face-video-wrap">
                 <video id="video" muted playsinline aria-label="Local camera preview"></video>
                 <div class="face-camera-placeholder" id="camera-placeholder">Camera is off until you choose Start camera.</div>
             </div>
             <div class="face-controls">
-                <p id="cameraStatus" role="status" aria-live="polite">Ready. Start the camera when you are ready.</p>
+                <p id="cameraStatus" role="status" aria-live="polite">Ready. Start the camera whenever you like.</p>
                 <p id="moodLabel">Expression estimate: waiting for camera</p>
                 <div class="face-actions">
                     <button id="startCameraBtn" type="button">Start camera</button>
                     <button id="stopCameraBtn" type="button" disabled>Stop camera</button>
                 </div>
-                <p class="face-privacy">Camera access requires permission and a secure page (HTTPS or localhost). No video or face image is uploaded.</p>
+                <p class="face-privacy">The camera needs your permission and a secure page (HTTPS or localhost). No video or images are uploaded.</p>
             </div>
         </div>
     </main>

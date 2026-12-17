@@ -1,59 +1,108 @@
-h1{
-    text-align: center;
-    
+/* High school page. Loaded after site.css; tokens only.
+   Layout: a ruled ledger. Each entry is a row with the date in a narrow mono
+   column on the left and the title + notes on the right. */
+
+body:not(.rx) > .rx-lede {
+    max-width: 820px;
+    margin-bottom: 8px;
 }
+
+.high-school-section {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+}
+
+.high-school-section h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+.high-school-section ul {
+    margin: 0;
+}
+
+.high-school-section li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-areas:
+        "date title"
+        "date body";
+    column-gap: 24px;
+    padding: 18px 0;
+}
+
+.high-school-section li:first-child {
+    border-top: 0;
+}
+
+.high-school-section li:last-child {
+    border-bottom: 0;
+}
+
+.high-school-section li h3 {
+    grid-area: title;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.high-school-section li > .hs-date {
+    grid-area: date;
+    margin: 0;
+    padding-top: 0.2em;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+.high-school-section li > p:not(.hs-date) {
+    grid-area: body;
+    margin-top: 6px;
+}
+
+/* Keep each floated image inside its own row. */
+.high-school-section li > p::after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
 .project-image-right {
-    float: right; 
-    margin-left: 15px; 
-    margin-bottom: 10px; 
-    max-width: 350px; 
-    height: auto; 
-    border: 1px solid #ddd; 
-    padding: 4px; 
-}
-.stack-below-right-float {
-    clear: right; 
-    max-width: 350px;
+    float: right;
+    width: min(220px, 40%);
+    height: auto;
+    margin: 4px 0 10px 20px;
+    background: var(--surface);
 }
 
-h3{
-    font-size: 18px;
-}
-h4{
-    font-size: 18px;
-}
-h5{
-    font-size: 18px;
-}
-body{
-    background: linear-gradient(110deg, #98b133d7 40%, #895fec 67%)
+.closing-note {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
 }
 
-.fun-fact-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    visibility: visible; 
-}
+@media (max-width: 600px) {
+    .high-school-section li {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "date"
+            "title"
+            "body";
+    }
 
-.matrix-text {
-    font-family: 'Courier New', monospace;
-    color: black;
-    font-size: 1.5em;
-}
-#funFactSection h3.matrix-text {
-    font-family: inherit; 
-    color: inherit;       
-    font-size: 20px;      
-    font-weight: bold;    
-}
-#funFactSection p.matrix-text {
-    font-family: inherit; 
-    color: inherit;      
-    font-size: 20px;      
-    font-weight: bold;    
+    .high-school-section li > .hs-date {
+        padding-top: 0;
+        margin-bottom: 4px;
+    }
+
+    .project-image-right {
+        float: none;
+        display: block;
+        width: auto;
+        max-width: 100%;
+        margin: 14px 0 0;
+    }
 }

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab | Soham Sasan</title>
+    <meta name="description" content="Soham Sasan's Lab: locally run LLM experiments, a private portfolio assistant, browser games, and a live weather map.">
+    <link rel="icon" type="image/png" href="../favicons/matrix.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <link rel="stylesheet" href="../css-section/pages.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="../js/site-nav.js" defer></script>
+</head>
+<body class="rx">
+    <main>
+        <section class="rx-page-head" aria-labelledby="lab-title">
+            <div>
+                <p class="rx-eyebrow">Lab</p>
+                <h1 id="lab-title">Experiments and side projects</h1>
+                <p class="rx-lede">This is where I try things out for fun: running language models on my own hardware, small games, and a weather map I keep because I like meteorology. These are less polished than my <a href="codingProjects.html">main projects</a>.</p>
+            </div>
+        </section>
+
+        <section class="rx-section rx-section-tight" aria-labelledby="experiments-title">
+            <h2 class="visually-hidden" id="experiments-title">Experiments</h2>
+            <div class="rx-lab-grid">
+                <article class="rx-card">
+                    <h3>Portfolio assistant</h3>
+                    <p>Ask a model running on my computer about my work and background.</p>
+                    <span><a class="rx-link" href="#site-assistant">Ask a question</a></span>
+                </article>
+                <article class="rx-card">
+                    <h3>Local LLM chatbots</h3>
+                    <p>Llama, Mistral, Gemma, DeepSeek, and more, running on my computer through LM Studio.</p>
+                    <span><a class="rx-link" href="llms.html">Browse models</a></span>
+                </article>
+                <article class="rx-card">
+                    <h3>Tic-Tac-Toe</h3>
+                    <p>A browser version of my two-player Java GUI game.</p>
+                    <span>
+                        <a class="rx-link" href="tictactoe.html">Play</a>
+                        <a class="rx-link" href="https://github.com/Soham-Sasan-Codes-Wonders/The-Ambition/tree/main/java-section" target="_blank" rel="noopener noreferrer">Java source on GitHub</a>
+                    </span>
+                </article>
+                <article class="rx-card">
+                    <h3>Face expression demo</h3>
+                    <p>Reads your expression from the camera, entirely in the browser.</p>
+                    <span><a class="rx-link" href="faceRecognition.html">Try it<span class="visually-hidden">: face expression demo</span></a></span>
+                </article>
+                <article class="rx-card">
+                    <h3>CAPTCHA generator</h3>
+                    <p>A small JavaScript exercise in generating and checking challenges.</p>
+                    <span><a class="rx-link" href="captcha.html">Try it<span class="visually-hidden">: CAPTCHA generator</span></a></span>
+                </article>
+                <article class="rx-card">
+                    <h3>High school archive</h3>
+                    <p>Competition posters, research, and awards from before university.</p>
+                    <span><a class="rx-link" href="highSchool.html">Open the archive</a></span>
+                </article>
+            </div>
+        </section>
+
+        <section class="rx-section portfolio-section assistant-section" id="site-assistant" aria-labelledby="assistant-title">
+            <div class="assistant-heading">
+                <div>
+                    <p class="eyebrow">Runs on my computer · LM Studio</p>
+                    <h2 id="assistant-title">Ask about my work</h2>
+                    <p>A language model running on my computer answers questions about my projects and background, and points you to the right page. Your question reaches it through a protected service.</p>
+                </div>
+                <span class="assistant-local-badge"><span aria-hidden="true"></span>Private model host</span>
+            </div>
+            <div class="assistant-controls">
+                <div class="assistant-connection">
+                    <span id="assistant-connection-dot" aria-hidden="true"></span>
+                    <span id="assistant-connection-status" role="status">Not connected</span>
+                </div>
+                <label class="assistant-model-control" for="assistant-model">
+                    Model
+                    <select id="assistant-model" disabled>
+                        <option>Connect to load models</option>
+                    </select>
+                </label>
+                <button class="assistant-connect-button" id="assistant-connect" type="button">Connect to my model</button>
+                <button class="assistant-disconnect-button" id="assistant-disconnect" type="button" hidden>Disconnect</button>
+            </div>
+            <div class="assistant-prompts" role="group" aria-label="Suggested questions">
+                <button type="button" data-assistant-prompt="What projects has Soham built, and how does he check that his models hold up?">Explain the projects</button>
+                <button type="button" data-assistant-prompt="What experience does Soham have in banking and financial services?">Finance experience</button>
+                <button type="button" data-assistant-prompt="Where can I find Soham's resume and contact information?">Find resume and contact</button>
+            </div>
+            <div class="assistant-chat-log" id="assistant-chat-log" aria-live="polite" aria-relevant="additions">
+                <p class="assistant-message assistant-message-system">Connect to start asking questions. The conversation stays on this page and is cleared when you disconnect.</p>
+            </div>
+            <div class="assistant-related" id="assistant-related" role="group" aria-label="Suggested portfolio pages">
+                <span>Explore</span>
+                <a href="codingProjects.html">Projects</a>
+                <a href="main.html#experience">Experience</a>
+                <a href="decoded.html">10-K, Decoded</a>
+                <a href="aboutMe.html">About me</a>
+                <a href="main.html#resume">Resumes</a>
+            </div>
+            <form class="assistant-form" id="assistant-form">
+                <label class="visually-hidden" for="assistant-input">Ask about this portfolio</label>
+                <input id="assistant-input" name="question" type="text" autocomplete="off" placeholder="Ask about a project, skill, or decision…" disabled>
+                <button id="assistant-send" type="submit" disabled>Ask</button>
+            </form>
+            <details class="assistant-setup">
+                <summary>How this assistant works</summary>
+                <ol>
+                    <li>The model you pick runs in LM Studio on my computer.</li>
+                    <li>This page sends your question to a protected portfolio service, which forwards it to that computer.</li>
+                    <li>This page doesn't store your questions, but please don't type anything sensitive or personal.</li>
+                </ol>
+                <p>It only works while my computer is on and LM Studio is running. Requests are rate-limited.</p>
+            </details>
+        </section>
+
+        <section class="rx-section portfolio-section weather-section" aria-labelledby="weather-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Weather</p>
+                    <h2 id="weather-title">Global weather map</h2>
+                    <p class="weather-intro">Temperature and cloud layers for the whole planet, from public weather data. Drag and zoom to look around.</p>
+                </div>
+            </div>
+            <p class="weather-map-status" id="weatherMapStatus" role="status">Map tiles load from public map and weather services.</p>
+            <div id="weatherMapContainer" role="region" aria-label="Interactive global weather map"></div>
+        </section>
+
+        <section class="rx-section portfolio-section fact-panel" id="funFactSection" aria-labelledby="funFactTitle">
+            <h2 id="funFactTitle">Did you know?</h2>
+            <p id="funFactText"></p>
+        </section>
+
+        <footer class="rx-footer">
+            <span>© 2026 Soham Sasan · The Ambition</span>
+            <a href="main.html">Back to home</a>
+        </footer>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../js/fun-facts.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/portfolio-assistant.js"></script>
+</body>
+</html>

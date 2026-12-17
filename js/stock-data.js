@@ -22,13 +22,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const chartStatuses = {};
 
     function getChartColors() {
+        // Read the site.css design tokens so charts follow light/dark mode.
+        // Fallbacks match the light-mode tokens in case the stylesheet fails.
         const styles = getComputedStyle(document.body);
-        const isDark = document.body.classList.contains('dark-mode');
+        const token = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
         return {
-            text: styles.getPropertyValue('--ink').trim() || '#192d3b',
-            grid: styles.getPropertyValue('--line').trim() || '#d3dcd9',
-            positive: styles.getPropertyValue('--accent-strong').trim() || '#27646a',
-            negative: isDark ? '#e5a292' : '#b9634d'
+            text: token('--muted', '#4e5966'),
+            grid: token('--line', '#d8d1c2'),
+            positive: token('--pos', '#1d6644'),
+            negative: token('--neg', '#a23b2a')
         };
     }
 

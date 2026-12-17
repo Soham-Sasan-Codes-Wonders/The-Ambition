@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- TEMPLATE. Copy this file to html-section/blog/YYYY-MM-ticker-10k.html
+         (for example 2027-01-jpm-10k.html), then replace every TODO below. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TODO post title | Soham Sasan</title>
+    <meta name="description" content="TODO one sentence on what this post covers.">
+    <link rel="icon" type="image/png" href="../../favicons/matrix.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css-section/site.css">
+    <link rel="stylesheet" href="../../css-section/blog.css">
+    <script src="../../js/site-nav.js" defer></script>
+    <script>
+        // site-nav.js writes links relative to html-section/. Posts sit one
+        // folder deeper, so point those links up a level once it has run.
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".site-header a[href], .site-footer a[href]").forEach(function (a) {
+                var href = a.getAttribute("href");
+                if (href && !/^(#|\/|\.\.\/|[a-z][a-z0-9+.-]*:)/i.test(href)) a.setAttribute("href", "../" + href);
+            });
+        });
+    </script>
+</head>
+<body class="rx">
+    <main>
+        <article class="bl-article" aria-labelledby="post-title">
+            <header class="bl-article-head">
+                <p class="bl-kicker"><a href="../blog.html">Writing</a></p>
+                <!-- TODO: post title -->
+                <h1 id="post-title">TODO post title</h1>
+                <!-- TODO: publish date, in both places -->
+                <p class="bl-meta">
+                    <time class="bl-date" datetime="2027-01-15">Jan 15, 2027</time>
+                    <!-- TODO: company, fiscal year and ticker (the #JPM part opens that company in 10-K, Decoded) -->
+                    <span>On <a href="../decoded.html#JPM">JPMorgan Chase's 10-K for fiscal 2025</a></span>
+                </p>
+            </header>
+
+            <div class="bl-body">
+                <!-- TODO: write the post. Short paragraphs; one point each.
+                     Use <h2> for a section break and <blockquote> to quote the filing.
+                     Delete these placeholder paragraphs before publishing. -->
+                <p><!-- TODO: what I expected going in --></p>
+                <p><!-- TODO: what the numbers and the brief showed --></p>
+                <p><!-- TODO: what I think it means, and what I'd watch next year --></p>
+            </div>
+
+            <footer class="bl-article-foot">
+                <p>The figures here come from the company's 10-K. This is my own reading, for learning, and not investment advice.</p>
+                <!-- TODO: same ticker as above -->
+                <p><a href="../decoded.html#JPM">See the brief in 10-K, Decoded</a> · <a href="../blog.html">All writing</a></p>
+            </footer>
+        </article>
+
+        <footer class="rx-footer">
+            <span>© 2026 Soham Sasan · The Ambition</span>
+            <a href="../blog.html">Writing</a>
+        </footer>
+    </main>
+</body>
+</html>

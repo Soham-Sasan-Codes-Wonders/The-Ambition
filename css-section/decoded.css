@@ -1,0 +1,993 @@
+/* 10-K, Decoded (html-section/decoded.html).
+   Builds on the site.css design system (tokens, .rx-* components). Everything
+   page-specific is scoped under .dx-. No colours are defined here: the two
+   page aliases below point at global tokens, so light, dark and print all
+   follow site.css.
+
+   Look: an equity-research one-pager. Ruled sections instead of boxes, a
+   hairline scorecard grid, figures in mono with tabular numbers, and tone
+   always carried by an arrow or sign as well as colour.
+     --dx-good   a move that is good news for this line item  -> --pos (green)
+     --dx-watch  a move worth watching (costs up, profit down) -> --accent (brass)
+   Brass rather than red for "watch" because direction is not judgement here:
+   a falling expense is good, a rising provision is a caution, not a loss. */
+
+.rx {
+    --dx-good: var(--pos);
+    --dx-watch: var(--accent);
+}
+
+.dx-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.dx-muted {
+    color: var(--muted);
+}
+
+/* Shared small label: same voice as .rx-eyebrow */
+.dx-control-label,
+.dx-ticker,
+.rx .dx-brief-block h4,
+.rx .dx-subhead,
+.dx-flag-tag,
+.dx-pop-context span,
+.dx-chip .dx-chip-live {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* ---------- "How it's different": three ruled columns ---------- */
+.dx-diff {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 48px);
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dx-diff li {
+    margin: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--ink);
+}
+
+.dx-diff-num {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.rx .dx-diff h2 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.rx .dx-diff p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+/* ---------- Controls: a ruled toolbar ---------- */
+.dx-controls {
+    display: grid;
+    gap: 20px;
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+}
+
+.dx-control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+}
+
+.dx-control {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dx-control-label {
+    color: var(--muted);
+}
+
+.dx-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dx-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 96px;
+    min-height: 48px;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.25;
+    text-align: left;
+    transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.dx-chip strong {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.dx-chip span {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.dx-chip:hover {
+    border-color: var(--ink);
+}
+
+.dx-chip[aria-pressed="true"] {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    color: var(--on-accent);
+}
+
+.dx-chip[aria-pressed="true"] span {
+    color: var(--on-accent);
+}
+
+.dx-chip .dx-chip-live {
+    margin-top: 2px;
+    font-size: 0.66rem;
+}
+
+.dx-level {
+    display: inline-flex;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+
+.dx-level button {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.dx-level button + button {
+    border-left: 1px solid var(--rule);
+}
+
+.dx-level button:hover {
+    color: var(--ink);
+}
+
+.dx-level button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--page);
+}
+
+.dx-select,
+.dx-input {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.dx-select {
+    min-width: min(100%, 260px);
+}
+
+/* ---------- Company view ---------- */
+.dx-view {
+    margin-top: 40px;
+}
+
+.dx-company-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.rx .dx-ticker {
+    margin-bottom: 6px;
+    color: var(--accent-strong);
+}
+
+.rx .dx-company-head h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.rx .dx-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dx-meta span + span::before {
+    margin-right: 14px;
+    margin-left: -8px;
+    color: var(--rule);
+    content: "·";
+}
+
+.dx-filing-link {
+    white-space: nowrap;
+}
+
+.rx .dx-one-liner {
+    max-width: 62ch;
+    margin-top: 20px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2vw, 1.3rem);
+    line-height: 1.5;
+}
+
+/* My take: a short ruled block after the brief, linking to the blog post.
+   Only rendered when data/decoded/takes.js has an entry for the ticker. */
+.dx-take {
+    max-width: var(--measure);
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+}
+
+.rx .dx-take-label {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rx .dx-take-post {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.dx-take-date {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Brief (left) and flags (right) */
+.dx-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 32px clamp(28px, 4vw, 56px);
+    align-items: start;
+    margin-top: 40px;
+}
+
+.dx-brief {
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+}
+
+.dx-flags-card {
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+}
+
+.rx .dx-headline {
+    font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+    line-height: 1.3;
+}
+
+.dx-brief-grid {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.rx .dx-brief-block h4,
+.rx .dx-subhead {
+    margin: 0 0 8px;
+    color: var(--muted);
+}
+
+.dx-brief-watch {
+    padding: 12px 14px;
+    border-left: 2px solid var(--dx-watch);
+    background: var(--signal-soft);
+}
+
+.rx .dx-brief-watch h4 {
+    color: var(--dx-watch);
+}
+
+.dx-list {
+    margin: 0;
+    padding-left: 1.1em;
+    list-style: square;
+}
+
+.dx-list li {
+    margin: 0 0 8px;
+    padding-left: 2px;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.dx-list li:last-child {
+    margin-bottom: 0;
+}
+
+.dx-list li::marker {
+    color: var(--accent);
+}
+
+/* Jargon terms: dotted-underlined text that opens a definition */
+.dx-term {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    text-decoration: underline dotted var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    cursor: help;
+    transition: background-color var(--ease);
+}
+
+.dx-term:hover,
+.dx-term[aria-expanded="true"] {
+    background: var(--signal-soft);
+    color: var(--ink);
+}
+
+.dx-term:focus-visible {
+    outline-offset: 1px;
+}
+
+.dx-terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+}
+
+.dx-terms-label {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.rx .dx-verify {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.dx-verify-ok {
+    color: var(--dx-good);
+}
+
+.dx-verify-warn {
+    color: var(--dx-watch);
+}
+
+.rx .dx-brief-writer {
+    margin-top: 4px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+}
+
+/* Flags: hairline rows with a toned tag */
+.rx .dx-flags-card h3,
+.rx .dx-block h3 {
+    font-size: 1.25rem;
+}
+
+.dx-flags {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dx-flag {
+    margin: 0;
+    padding: 12px 0 12px 14px;
+    border-top: 1px solid var(--line);
+    box-shadow: inset 2px 0 var(--dx-good);
+}
+
+.dx-flag-watch {
+    box-shadow: inset 2px 0 var(--dx-watch);
+}
+
+.dx-flag-tag {
+    display: block;
+    color: var(--dx-good);
+}
+
+.dx-flag-watch .dx-flag-tag {
+    color: var(--dx-watch);
+}
+
+.dx-flag strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.rx .dx-flag p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+/* ---------- Blocks: scorecard, risks, compare ---------- */
+.dx-block {
+    margin-top: clamp(48px, 7vw, 72px);
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+}
+
+.dx-block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 16px;
+}
+
+.rx .dx-block-head p,
+.rx .dx-block-lede {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.rx .dx-block-lede {
+    margin: 4px 0 16px;
+}
+
+.dx-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.dx-key {
+    display: inline-block;
+    width: 14px;
+    height: 5px;
+}
+
+.dx-key-prior {
+    background: var(--rule);
+}
+
+.dx-key-current {
+    margin-left: 8px;
+    background: var(--accent-strong);
+}
+
+/* Scorecard: a hairline-ruled grid that works at any column count.
+   Each cell draws its own left and bottom hairline and is pulled 1px over its
+   neighbours; the list clips the outer edges and draws the closing rule. */
+.dx-scorecard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+}
+
+.rx .dx-subhead {
+    margin-top: 28px;
+}
+
+.rx .dx-subhead span {
+    margin-left: 6px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.dx-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0 0 -1px -1px;
+    padding: 14px 18px 16px;
+    border-bottom: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.dx-metric-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.dx-metric-value {
+    margin-top: 4px;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+}
+
+.dx-change {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.dx-tone-good {
+    color: var(--dx-good);
+}
+
+.dx-tone-watch {
+    color: var(--dx-watch);
+}
+
+.dx-tone-neutral {
+    color: var(--muted);
+}
+
+.dx-bars {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-top: 4px;
+}
+
+.dx-bar-prior {
+    fill: var(--rule);
+}
+
+.dx-bar-current {
+    fill: var(--accent-strong);
+}
+
+.dx-metric-prior {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dx-source {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--accent-strong);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+}
+
+.dx-formula {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.82rem;
+}
+
+.dx-formula summary {
+    color: var(--accent-strong);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.rx .dx-formula p {
+    margin-top: 6px;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+/* Risk factors: numbered ledger rows */
+.rx .dx-risk-counts {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dx-risk-list {
+    max-width: 78ch;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: dx-risk;
+}
+
+.dx-risk-list li {
+    position: relative;
+    margin: 0;
+    padding: 14px 0 14px 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    counter-increment: dx-risk;
+}
+
+.dx-risk-list li::before {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    content: counter(dx-risk, decimal-leading-zero);
+}
+
+.rx .dx-risk-list p {
+    margin-top: 4px;
+    color: var(--ink);
+    line-height: 1.55;
+}
+
+.dx-risk-list blockquote {
+    margin: 8px 0 0;
+    padding-left: 12px;
+    border-left: 1px solid var(--rule);
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dx-removed {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+}
+
+.dx-removed summary {
+    color: var(--accent-strong);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dx-removed ul {
+    margin: 8px 0 0;
+    padding-left: 1.1em;
+    color: var(--muted);
+    list-style: square;
+}
+
+/* Compare */
+.dx-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px clamp(24px, 4vw, 48px);
+}
+
+.rx .dx-compare-col h4 {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.dx-compare-col h4 span {
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.dx-scorecard-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- Live mode (sits in an .rx-banner strip) ---------- */
+.rx .dx-live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 40px;
+    align-items: center;
+}
+
+.rx .dx-live > div > p:not(.rx-eyebrow) {
+    max-width: 48ch;
+}
+
+.dx-live-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dx-input {
+    flex: 1 1 140px;
+    min-width: 0;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dx-input::placeholder {
+    text-transform: none;
+}
+
+.dx-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.rx .dx-live-status {
+    flex-basis: 100%;
+    margin-top: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.rx .dx-live-status[data-state="error"] {
+    color: var(--danger);
+}
+
+.rx .dx-live-status[data-state="online"] {
+    color: var(--dx-good);
+}
+
+/* ---------- Provenance: a source line, like .rx-figure-note ---------- */
+.dx-provenance {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.rx .dx-provenance p {
+    max-width: 90ch;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.dx-provenance strong {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.rx .dx-disclaimer {
+    margin-top: 4px;
+}
+
+/* ---------- Jargon popover ---------- */
+.dx-popover {
+    position: absolute;
+    z-index: 40;
+    width: min(340px, calc(100vw - 16px));
+    padding: 12px 16px 16px;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.dx-popover[hidden] {
+    display: none;
+}
+
+.dx-popover:focus {
+    outline: none;
+}
+
+.dx-popover:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.dx-pop-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.rx .dx-pop-head h4 {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.dx-pop-close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.dx-pop-close:hover {
+    border-color: var(--ink);
+}
+
+.rx .dx-pop-context {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 2px solid var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.dx-pop-context span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--accent-strong);
+}
+
+/* On phones the popover becomes a bottom sheet */
+.dx-popover.dx-popover-sheet {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .dx-scorecard {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dx-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .dx-diff,
+    .rx .dx-live,
+    .dx-compare-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dx-diff {
+        gap: 24px;
+    }
+
+    .dx-scorecard,
+    .dx-scorecard-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dx-filing-link {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Two narrow columns read more like a data sheet than one long stack */
+    .dx-metric {
+        padding: 12px 12px 14px;
+    }
+
+    .dx-metric-label {
+        font-size: 0.8rem;
+    }
+
+    .dx-chip {
+        flex: 1 1 calc(33% - 6px);
+        min-width: 0;
+    }
+
+    .dx-level {
+        width: 100%;
+    }
+
+    .dx-level button {
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .dx-control-row > .dx-control {
+        width: 100%;
+    }
+
+    .dx-select {
+        width: 100%;
+    }
+
+    .dx-legend {
+        display: flex;
+        margin: 6px 0 0;
+    }
+
+    .dx-risk-list li {
+        padding-left: 2.25rem;
+    }
+}

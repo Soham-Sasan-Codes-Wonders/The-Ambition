@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const axios = require('axios');
+const { createDecodedRouter } = require('./decoded');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -38,7 +39,7 @@ SKILLS AND CERTIFICATIONS
 - Certifications: CFA Investment Foundations (candidate), Deloitte Data Analytics Certificate (candidate), WIPO Academy course.
 
 PROJECTS
-- AI Risk Model / Cross-Asset Risk Brief: an independent project comparing three commodity ETF proxies (GLD, SLV, DBC) with six equity and fixed-income ETF proxies over a 30-calendar-day horizon. It compares calibrated logistic regression and histogram gradient boosting, uses trailing momentum, volatility and drawdown features, and evaluates with six expanding-window walk-forward folds and a 30-session gap. Outcomes measure relative outperformance, not positive returns. Downside metrics are experimental context, not investment recommendations. Data uses adjusted ETF prices from Yahoo Finance and is not institutional index data.
+- 10-K, Decoded (decoded.html): turns the annual reports (10-Ks) of JPMorgan, Bank of America, Wells Fargo, Goldman Sachs, Visa and American Express into a short plain-English read. Figures come straight from the SEC's structured XBRL data, and the AI only writes the explanation; a checker confirms every number in the text matches the filing. It also shows which risk factors are new compared with last year's report, explains jargon using the company's own numbers, offers Plain English and Analyst reading levels, and can compare two companies side by side. A live mode handles other tickers when the AI host is online. It is not investment advice.
 - Python Curve-Fitting Application: a Streamlit app using NumPy, Pandas and Matplotlib for 2D and 3D curve fitting from entered values or CSV input.
 - Java Tic-Tac-Toe: a two-player GUI project; a browser Tic-Tac-Toe demo is also on the site.
 - MATLAB projects include Cartesian-to-polar conversion, matrix transpose with tests, and Cholesky decomposition.
@@ -171,6 +172,9 @@ app.post('/api/portfolio-assistant/chat/completions', async (req, res) => {
     res.status(502).json({ error: 'The model host is unavailable or did not complete the request.' });
   }
 });
+
+// 10-K, Decoded live mode (own origin check + rate limit)
+app.use('/api/decoded', createDecodedRouter());
 
 app.get('/api/stock', async (req, res) => {
   const { symbol } = req.query;

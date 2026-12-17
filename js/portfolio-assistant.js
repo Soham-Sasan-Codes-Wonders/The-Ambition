@@ -16,12 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const conversation = [];
     let isConnected = false;
     const routeSuggestions = [
-        { terms: ["risk", "forecast", "commodity", "market", "finance", "model", "gld", "slv", "dbc"], links: [["AI Risk Model", "riskModel.html"], ["Open the interactive dashboard", "../risk-model/dashboard/index.html"]] },
+        { terms: ["10-k", "10k", "annual report", "filing", "bank", "finance", "financial"], links: [["10-K, Decoded", "decoded.html"], ["Experience", "main.html#experience"]] },
+        { terms: ["risk", "forecast", "market", "model"], links: [["Experience", "main.html#experience"], ["Projects", "codingProjects.html"]] },
         { terms: ["resume", "job", "recruit", "contact"], links: [["Resumes and contact", "main.html#resume"], ["Experience", "main.html#experience"]] },
         { terms: ["code", "python", "java", "matlab", "curve", "software"], links: [["Projects", "codingProjects.html"], ["Lab", "lab.html"]] },
-        { terms: ["school", "award", "research paper", "competition"], links: [["High School Section", "highSchool.html"], ["About Me", "aboutMe.html"]] },
-        { terms: ["llm", "language model", "local model"], links: [["LLM Chatbots", "llms.html"], ["Site guide setup", "#assistant-title"]] },
-        { terms: ["who", "about", "background", "interest"], links: [["About Me", "aboutMe.html"], ["High School Section", "highSchool.html"]] }
+        { terms: ["school", "award", "research paper", "competition"], links: [["High school", "highSchool.html"], ["About me", "aboutMe.html"]] },
+        { terms: ["llm", "language model", "local model"], links: [["LLM chatbots", "llms.html"], ["How this assistant works", "#assistant-title"]] },
+        { terms: ["who", "about", "background", "interest"], links: [["About me", "aboutMe.html"], ["High school", "highSchool.html"]] }
     ];
 
     function setConnectionState(message, connected = false, isError = false) {
@@ -53,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         relatedLinks.replaceChildren();
         const label = document.createElement("span");
-        label.textContent = "RELATED";
+        label.textContent = "Related";
         relatedLinks.append(label);
         for (const [title, href] of matchingRoutes.links) {
             const link = document.createElement("a");
@@ -64,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function connect() {
-        setConnectionState("Connecting to Soham's model…");
+        setConnectionState("Connecting…");
         connectButton.disabled = true;
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 45000);
@@ -75,13 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 headers: { Accept: "application/json" }
             });
             if (!response.ok) {
-                throw new Error(`The portfolio model service returned ${response.status}. It may be offline or not configured yet.`);
+                throw new Error(`The model service returned an error (${response.status}). It may be offline or not set up yet.`);
             }
 
             const payload = await response.json();
             const models = Array.isArray(payload.data) ? payload.data : [];
             if (models.length === 0 || !models.some((model) => model.id)) {
-                throw new Error("The host responded, but no model is loaded in LM Studio.");
+                throw new Error("My computer answered, but no model is loaded in LM Studio.");
             }
 
             modelSelect.replaceChildren(...models
@@ -90,9 +91,9 @@ document.addEventListener("DOMContentLoaded", () => {
             setConnectionState(`Connected · ${models.length} model${models.length === 1 ? "" : "s"} available`, true);
         } catch (error) {
             const reason = error.name === "AbortError"
-                ? "The model service did not respond within 45 seconds. The host computer may be offline or starting up."
+                ? "No response after 45 seconds. My computer may be off or still starting up."
                 : error instanceof TypeError
-                    ? "Could not reach the protected model service. The host computer may be offline, or the service may not be configured."
+                    ? "Couldn't reach the model service. My computer may be off, or the service may not be set up."
                     : error.message;
             setConnectionState(`${reason} Nothing was sent.`, false, true);
             connectButton.disabled = false;
@@ -111,9 +112,9 @@ document.addEventListener("DOMContentLoaded", () => {
         chatInput.value = "";
         chatInput.disabled = true;
         sendButton.disabled = true;
-        statusText.textContent = `Asking ${modelSelect.value} on the host computer…`;
+        statusText.textContent = `Asking ${modelSelect.value}…`;
         statusDot.dataset.state = "connected";
-        const loadingMessage = appendMessage("Waiting for the host computer…", "system");
+        const loadingMessage = appendMessage("Waiting for an answer…", "system");
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 75000);
 
@@ -129,13 +130,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             if (!response.ok) {
                 const detail = await response.json().catch(() => ({}));
-                throw new Error(detail.error || `The portfolio model service returned ${response.status}.`);
+                throw new Error(detail.error || `The model service returned an error (${response.status}).`);
             }
 
             const payload = await response.json();
             const answer = payload.choices?.[0]?.message?.content;
             if (typeof answer !== "string" || !answer.trim()) {
-                throw new Error("The local model returned an empty response. Try again or select another model.");
+                throw new Error("The model sent back an empty answer. Try again or pick another model.");
             }
 
             loadingMessage.remove();
@@ -145,9 +146,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             loadingMessage.remove();
             const message = error.name === "AbortError"
-                ? "The model took longer than 75 seconds. It may be underpowered or busy; try again later."
+                ? "The model took longer than 75 seconds to answer. It may be busy, so try again in a bit."
                 : error instanceof TypeError
-                    ? "The protected model service could not be reached. The host may be offline or temporarily unavailable."
+                    ? "Couldn't reach the model service. My computer may be off or temporarily unavailable."
                     : error.message;
             appendMessage(message, "error");
             conversation.pop();
@@ -165,14 +166,15 @@ document.addEventListener("DOMContentLoaded", () => {
     disconnectButton.addEventListener("click", () => {
         conversation.length = 0;
         chatLog.replaceChildren();
-        appendMessage("Connect to the portfolio guide to ask questions. Your conversation is held in this page and clears when you disconnect.", "system");
+        appendMessage("Connect to start asking questions. The conversation stays on this page and is cleared when you disconnect.", "system");
         modelSelect.replaceChildren(new Option("Connect to load models"));
         relatedLinks.replaceChildren(
-            Object.assign(document.createElement("span"), { textContent: "EXPLORE" }),
+            Object.assign(document.createElement("span"), { textContent: "Explore" }),
             ...[
-                ["AI Risk Model", "riskModel.html"],
                 ["Projects", "codingProjects.html"],
-                ["About Soham", "aboutMe.html"],
+                ["Experience", "main.html#experience"],
+                ["10-K, Decoded", "decoded.html"],
+                ["About me", "aboutMe.html"],
                 ["Resumes", "main.html#resume"]
             ].map(([title, href]) => {
                 const link = document.createElement("a");
@@ -181,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return link;
             })
         );
-        setConnectionState("Disconnected. Chat cleared from this session.");
+        setConnectionState("Disconnected. The chat has been cleared.");
         connectButton.disabled = false;
     });
 
@@ -194,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", () => {
             const prompt = button.dataset.assistantPrompt;
             if (!isConnected) {
-                setConnectionState("Connect to Soham's model before asking a question.");
+                setConnectionState("Connect to my model first, then ask your question.");
                 return;
             }
             ask(prompt);

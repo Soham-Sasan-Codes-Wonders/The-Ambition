@@ -1,120 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>
-            Home - Tic Tac Toe
-        </title>
-        <link href="../css-section/tictactoe.css" rel="stylesheet" type="text/css">
-        <style>
-            body {
-                background-color: var(--page);
-                color: var(--ink);
-                font-family: "Avenir Next", Avenir, Inter, ui-sans-serif, system-ui, sans-serif;
-                text-align: center;
-                padding: 20px;
-            }
-
-            h1 {
-                color: var(--accent-strong);
-                margin-bottom: 20px;
-            }
-
-            #board {
-                display: grid;
-                grid-template-columns: repeat(3, 80px);
-                grid-template-rows: repeat(3, 80px);
-                gap: 5px;
-                margin-bottom: 15px;
-            }
-
-            .cell {
-                width: 80px;
-                height: 80px;
-                background: var(--surface);
-                color: var(--accent-strong);
-                border: 2px solid var(--line);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 2em;
-                cursor: pointer;
-                user-select: none;
-                transition: background 0.2s;
-            }
-
-            .cell:hover {
-                background-color: var(--accent-soft);
-            }
-
-            .cell.played {
-                animation: pop 0.2s ease-in-out;
-            }
-
-            @keyframes pop {
-                0% { transform: scale(0.7); opacity: 0.6; }
-                100% { transform: scale(1); opacity: 1; }
-            }
-
-            .cell.win {
-                background-color: var(--accent) !important;
-                color: var(--ink);
-            }
-
-            #scoreboard {
-                font-size: 0.8em;
-                margin-bottom: 20px;
-                color: var(--ink);
-            }
-
-            #status, #streak {
-                margin: 10px 0;
-                font-size: 0.7em;
-            }
-
-            button {
-                background-color: var(--accent-strong);
-                color: #fff;
-                border: none;
-                padding: 8px 16px;
-                margin: 5px;
-                font-family: inherit;
-                font-size: 0.82em;
-                cursor: pointer;
-                border-radius: 9px;
-                transition: background 0.2s;
-            }
-
-            button:hover {
-                background-color: var(--ink);
-            }
-        </style>
-        <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+        <title>Tic-Tac-Toe | Soham Sasan</title>
+        <link rel="icon" type="image/png" href="../favicons/matrix.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css-section/site.css">
+        <link rel="stylesheet" href="../css-section/tictactoe.css">
         <script src="../js/site-nav.js" defer></script>
     </head>
     <body>
-        <h1>Tic-Tac-Toe Game!</h1>
-        <div id="scoreboard">
-            <p>X Wins: <span id="xWins">0</span> | O Wins: <span id="oWins">0</span> | Ties: <span id="ties">0</span></p>
-            <p id="streak">No streak yet</p>
-            <button id="modeToggleBtn">Switch to vs AI</button>
-            <button id="emojiToggleBtn">Toggle Emoji Mode</button>
-        </div>
-        <div id="game">
-            <div id="board">
-                <div class="cell" data-index="0"></div>
-                <div class="cell" data-index="1"></div>
-                <div class="cell" data-index="2"></div>
-                <div class="cell" data-index="3"></div>
-                <div class="cell" data-index="4"></div>
-                <div class="cell" data-index="5"></div>
-                <div class="cell" data-index="6"></div>
-                <div class="cell" data-index="7"></div>
-                <div class="cell" data-index="8"></div>
+        <h1>Tic-Tac-Toe</h1>
+        <div class="ttt-layout">
+            <div id="game">
+                <div id="board">
+                    <button type="button" class="cell" data-index="0" aria-label="Square 1"></button>
+                    <button type="button" class="cell" data-index="1" aria-label="Square 2"></button>
+                    <button type="button" class="cell" data-index="2" aria-label="Square 3"></button>
+                    <button type="button" class="cell" data-index="3" aria-label="Square 4"></button>
+                    <button type="button" class="cell" data-index="4" aria-label="Square 5"></button>
+                    <button type="button" class="cell" data-index="5" aria-label="Square 6"></button>
+                    <button type="button" class="cell" data-index="6" aria-label="Square 7"></button>
+                    <button type="button" class="cell" data-index="7" aria-label="Square 8"></button>
+                    <button type="button" class="cell" data-index="8" aria-label="Square 9"></button>
+                </div>
+                <p id="status" role="status" aria-live="polite">Player X's turn</p>
+                <button type="button" id="restartBtn">Restart</button>
             </div>
-            <p id="status">Player X's turn</p>
-            <button id="restartBtn">Restart</button>
+            <div id="scoreboard">
+                <dl class="ttt-score">
+                    <div><dt>X Wins</dt><dd id="xWins">0</dd></div>
+                    <div><dt>O Wins</dt><dd id="oWins">0</dd></div>
+                    <div><dt>Ties</dt><dd id="ties">0</dd></div>
+                </dl>
+                <p id="streak">No streak yet</p>
+                <div class="ttt-actions">
+                    <button type="button" id="modeToggleBtn">Switch to vs AI</button>
+                    <button type="button" id="emojiToggleBtn">Emoji mode</button>
+                </div>
+            </div>
         </div>
 
         <script>
@@ -179,6 +106,7 @@
                 if (!boardState[index] && gameActive) {
                     boardState[index] = currentPlayer;
                     e.target.textContent = useEmoji ? emojiSymbols[currentPlayer] : currentPlayer;
+                    e.target.setAttribute('aria-label', `Square ${Number(index) + 1}: ${currentPlayer}`);
                     e.target.classList.add('played');
                     const result = checkWin();
                     if (result) {
@@ -266,6 +194,7 @@
                 boardState = Array(9).fill(null);
                 cells.forEach(cell => {
                     cell.textContent = '';
+                    cell.setAttribute('aria-label', `Square ${Number(cell.dataset.index) + 1}`);
                     cell.classList.remove('played', 'win');
                 });
                 currentPlayer = 'X';

@@ -1,0 +1,7 @@
+# Core (template mode)
+requests>=2.28
+beautifulsoup4>=4.11   # optional but recommended; falls back to the stdlib HTML parser
+lxml>=4.9              # optional; faster HTML parsing for bs4
+
+# Only for --provider claude (imported lazily)
+anthropic>=2.0

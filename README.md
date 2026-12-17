@@ -1,10 +1,12 @@
 # The Ambition
 
-Soham Sasan's digital portfolio, styled with a restrained ink, warm-paper, teal, and brass palette. The same palette is used on the project pages and the interactive AI Risk Model dashboard; the site theme toggle is available throughout the portfolio.
+My personal portfolio site. It's plain HTML, CSS, and JavaScript with no build step: pages are in `html-section/`, styles in `css-section/`, and scripts in `js/`. `index.html` redirects to `html-section/main.html`. Every page has a light and dark theme.
 
-## Run the portfolio guide on Soham's computer
+The data for 10-K, Decoded is built by the Python pipeline in `tools/annual-report-decoder/`, which has its own README. The rest of this file covers the parts that need a server: the portfolio assistant, the weather map, and the market chart.
 
-The assistant sends a visitor's question from the browser to the portfolio API on Render. Render forwards it through an authenticated Cloudflare Tunnel to LM Studio on Soham's separate computer, then returns the answer. The visitor does not need LM Studio. The model computer must be online, the model loaded, LM Studio serving, and the tunnel running.
+## Running the portfolio assistant on my computer
+
+The assistant sends a visitor's question from the browser to the portfolio API on Render. Render forwards it through an authenticated Cloudflare Tunnel to LM Studio on a separate computer of mine, then returns the answer. The visitor does not need LM Studio. The model computer must be online, the model loaded, LM Studio serving, and the tunnel running.
 
 **Do not expose LM Studio's port 1234 to the internet, enable LAN access, or configure router port forwarding.** The Access service token belongs only in Render's environment settings, never in the browser or a committed file.
 
@@ -80,10 +82,10 @@ If GitHub Pages or your custom domain is different, copy the site origin from th
 
 1. Check that the Render deployment completed successfully.
 2. On the model computer, leave LM Studio serving and `cloudflared tunnel run portfolio-llm` running.
-3. Open the public portfolio, scroll to **Ask the work, not the web**, and choose **Connect to Soham's model**.
+3. Open the public portfolio, open the Lab, scroll to **Ask about my work**, and choose **Connect to my model**.
 4. Wait for the loaded model to appear, ask a short question, and confirm the reply appears.
 
-For quick responses, keep the model loaded, choose a quantized model that your computer can run comfortably, and avoid competing GPU/CPU workloads. The guide asks the model for a short response and caps generation at 220 tokens; network latency, model size, host speed, Render cold starts, and computer sleep still affect response time. A sleeping/free-tier API service cannot guarantee fast first responses. The assistant does not save conversations; do not enter sensitive information.
+For quick responses, keep the model loaded, choose a quantized model that your computer can run comfortably, and avoid competing GPU/CPU workloads. The assistant asks the model for a short response and caps generation at 220 tokens; network latency, model size, host speed, Render cold starts, and computer sleep still affect response time. A sleeping/free-tier API service cannot guarantee fast first responses. The assistant does not save conversations; do not enter sensitive information.
 
 ## Weather map and market snapshots
 
@@ -91,12 +93,20 @@ The map uses CARTO basemap tiles, so it does not depend on OpenStreetMap's volun
 
 The market snapshot uses the existing Alpha Vantage proxy. Its Render service needs `ALPHAVANTAGE_KEY`. Both keys are configured in Render's Environment settings, not in source files.
 
-## AI Risk Model dashboard
+## Writing a take on a 10-K, Decoded company
 
-The dashboard's snapshot is bundled both as JSON and as a JavaScript data file so it works when served over HTTP(S) and when the portfolio is opened from a local `file://` copy. Visitors do not need to run the model pipeline. Keep `risk-model/dashboard/data/dashboard-data.js`, the dashboard assets, and the `risk-model/dashboard/` directory in the site deployment. The included snapshot ends on **2026-10-19** and is flagged as stale; it is an exhibit, not live market data.
+10-K, Decoded shows the generated brief first. If I've written about a company, a short "My take" block appears under the brief and links to the post. Nothing shows for companies I haven't written about.
 
-When replacing the snapshot, update `data/dashboard.json` from the model project and regenerate the runtime bundle:
+1. Copy `html-section/blog/_template.html` to `html-section/blog/YYYY-MM-ticker-10k.html` (for example `2027-01-jpm-10k.html`) and replace every `TODO`.
+2. Add the post to the list in `html-section/blog.html`, newest first, and delete the "No posts yet." line. The commented example in that file shows the markup.
+3. Add an entry for the ticker in `data/decoded/takes.js`:
 
-```sh
-node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("risk-model/dashboard/data/dashboard.json","utf8"));fs.writeFileSync("risk-model/dashboard/data/dashboard-data.js",`window.CROSS_ASSET_RISK_SNAPSHOT=${JSON.stringify(data)};\n`);'
-```
+   ```js
+   window.DECODED_TAKES = {
+       "JPM": { url: "blog/2027-01-jpm-10k.html", title: "What stood out in JPMorgan's 10-K", date: "2027-01-15" }
+   };
+   ```
+
+   `url` is relative to `html-section/`. Only `https://` links and plain relative paths are accepted.
+
+The Writing page isn't in the site nav yet. Add it to `js/site-nav.js` once there's a first post.

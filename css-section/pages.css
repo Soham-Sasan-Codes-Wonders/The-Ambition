@@ -1,0 +1,110 @@
+/* =============================================================================
+   PAGES  (css-section/pages.css)
+   Page-specific layout for codingProjects.html and lab.html. Load after
+   site.css. Uses site.css tokens only: no colours are defined here.
+============================================================================= */
+
+/* ---------- Projects: flagship (10-K, Decoded) ---------- */
+.pg-flagship .rx-split {
+    /* .rx-project sets display:flex later in site.css; keep the split grid. */
+    display: grid;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+}
+
+.pg-flagship h2 {
+    max-width: 20ch;
+}
+
+.pg-flagship .rx-dek {
+    margin-top: 10px;
+}
+
+.pg-flagship .rx-dek + p {
+    max-width: var(--measure);
+    margin-top: 16px;
+}
+
+.pg-flagship .rx-why {
+    max-width: var(--measure);
+}
+
+.pg-flagship .rx-project-links {
+    align-items: center;
+    margin-top: 0;
+    padding-top: 22px;
+}
+
+/* Spec sheet: label / value rows, like the notes column of a research note. */
+.pg-spec {
+    margin: 0;
+}
+
+.pg-spec > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.pg-spec > div:first-child {
+    padding-top: 2px;
+}
+
+.pg-spec dt {
+    padding-top: 0.2em;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.pg-spec dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+/* ---------- Lab: index rows with one or more links ---------- */
+.rx-lab-grid .rx-card > span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+/* ---------- Lab: assistant ---------- */
+/* A quiet mono label rather than a boxed badge. */
+.assistant-local-badge {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    text-transform: uppercase;
+}
+
+.assistant-related > span {
+    text-transform: uppercase;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .pg-spec {
+        padding-top: 4px;
+        border-top: 1px solid var(--ink);
+    }
+
+    .pg-spec > div:first-child {
+        padding-top: 12px;
+    }
+}
+
+@media (max-width: 460px) {
+    .pg-spec > div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}

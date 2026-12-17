@@ -1,108 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LLaVA Chat - Home</title>
+    <title>LLaVA v1.5 chat | Soham Sasan</title>
     <link rel="icon" type="image/png" href="../favicons/llava.png">
-    <style>
-        #chat-interface {
-            margin: 20px auto;
-            padding: 20px;
-            border: 1px solid #ccc;
-            max-width: 600px;
-            background-color: #fff;
-        }
-        #response {
-            white-space: pre-wrap;
-            margin-bottom: 10px;
-            min-height: 20px;
-            color: #333;
-        }
-        #chatLog {
-            border: 1px solid #ddd;
-            padding: 10px;
-            margin-bottom: 20px;
-            max-height: 300px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            background-color: #f9f9f9;
-        }
-        #inputSection {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        #userInput {
-            flex: 1;
-            padding: 8px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        #imageInput {
-            flex-shrink: 0;
-        }
-        #imagePreview {
-            margin: 10px 0;
-            text-align: center;
-        }
-        .preview-image {
-            max-width: 200px;
-            max-height: 200px;
-            margin: 10px 0;
-            display: inline-block;
-        }
-        #controls {
-            margin-top: 10px;
-            display: flex;
-            justify-content: flex-start;
-            gap: 10px;
-        }
-        button {
-            padding: 8px 12px;
-            font-size: 14px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .message-user {
-            color: #1a73e8;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        .message-assistant {
-            color: #333;
-            margin-top: 10px;
-            white-space: pre-wrap;
-        }
-        .error {
-            color: red;
-        }
-        .loading {
-            color: gray;
-            font-style: italic;
-        }
-    </style>
-    <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-section/site.css">
+    <link rel="stylesheet" href="../css-section/llms.css">
     <script src="../js/site-nav.js" defer></script>
 </head>
 <body>
-    <div style="margin: 20px; margin-bottom: 0;">
-        <a href="../html-section/llms.html">&larr; Back to Models List</a> | 
-        <a href="../html-section/main.html">Home</a>
+    <nav class="chat-page-links" aria-label="Chat page links">
+        <a href="llms.html">All models</a>
+        <a href="main.html">Home</a>
+    </nav>
+    <div class="chat-page-head">
+        <p class="rx-eyebrow">Local LLM · 7B parameters · Text and image</p>
+        <h1>LLaVA v1.5</h1>
+        <p class="llm-offline-note">This model runs on my own computer, so it's offline most of the time.</p>
     </div>
     <div id="chat-interface">
         <div id="response"></div>
-        <div id="chatLog"></div>
+        <div id="chatLog" role="region" aria-label="Chat history" tabindex="0"></div>
         <div id="inputSection">
-            <input type="text" id="userInput" placeholder="Ask me something..." autocomplete="off" />
-            <input type="file" id="imageInput" accept="image/*" />
-            <button onclick="sendMessage()">Send</button>
+            <input type="text" id="userInput" placeholder="Type a message…" autocomplete="off" aria-label="Your message" />
+            <input type="file" id="imageInput" accept="image/*" aria-label="Attach an image" />
+            <button type="button" onclick="sendMessage()">Send</button>
         </div>
         <div id="imagePreview"></div>
     </div>
-    <div id="controls">
-        <button onclick="clearHistory()">Clear History</button>
+    <div id="controls" class="chat-page-actions">
+        <button type="button" onclick="clearHistory()">Clear chat</button>
     </div>
 
     <script>
@@ -166,7 +97,7 @@
             const userInput = userInputElem.value.trim();
 
             if (!userInput) {
-                alert('Please enter a message');
+                alert('Type a message first.');
                 return;
             }
 

@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Home - CAPTCHA Verification</title>
-        <link href="../css-section/captcha.css" rel="stylesheet" type="text/css">
-        <link href="../css-section/site.css" rel="stylesheet" type="text/css">
+        <title>CAPTCHA demo | Soham Sasan</title>
+        <link rel="icon" type="image/png" href="../favicons/matrix.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css-section/site.css">
+        <link rel="stylesheet" href="../css-section/captcha.css">
         <script src="../js/site-nav.js" defer></script>
     </head>
     <body>
-        <div class="center">
-        <h1 id="captchaHeading">Captcha Validation</h1>
-        <p class="captcha-note">This client-side CAPTCHA is an interactive demo, not a production anti-bot security control.</p>
-        <div id="captchaBackground">
-        <canvas id="captcha">captcha text</canvas>
-        <label for="textBox">Enter the characters shown above</label>
-        <input id="textBox" type="text" name="text" autocomplete="off">
-        <div id="buttons">
-        <button id="submitButton" type="submit">Submit</button>
-        <button id="refreshButton" type="submit">Refresh</button>
-        </div>
-        <span id="output"></span>
-        </div>
+        <div class="captcha-page">
+            <h1 id="captchaHeading">CAPTCHA demo</h1>
+            <p class="captcha-note">This CAPTCHA runs entirely in your browser, so it's only a demo. It wouldn't stop a real bot.</p>
+            <div id="captchaBackground">
+                <canvas id="captcha" role="img" aria-label="CAPTCHA challenge image">CAPTCHA challenge image</canvas>
+                <label for="textBox">Enter the characters shown above</label>
+                <input id="textBox" type="text" name="text" autocomplete="off">
+                <div id="buttons">
+                    <button id="submitButton" type="button">Submit</button>
+                    <button id="refreshButton" type="button">Refresh</button>
+                </div>
+                <span id="output" role="status" aria-live="polite"></span>
+            </div>
         </div>
         <script src="../js/captcha.js" defer></script>
     </body>
